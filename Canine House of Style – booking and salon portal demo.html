@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canine House of Style – booking and salon portal demo</title>
+<meta name="claude:search" content="A working demo of salon software for a dog groomer, styled like practical booking tools such as Square Appointments: an admin app with today's schedule, report cards, pickup and drop-off runs, customers, payments, messages and reviews, plus a hosted booking page, a client portal and a mock of the salon's existing website with proposed add-ons. Plain system font, tables and status badges, with a guided tour.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical salon software, the kind a front desk uses all day: plain, dense, calm.
+   IDEA: a real SaaS product (Square Appointments, MoeGo), not a designed showcase.
+   PICTURE: the Today schedule table is the picture; the salon's own website appears only inside a browser frame.
+   COLOUR and TYPE: neutral greys, one plum brand colour taken from the salon's lavender; system UI font.
+   LAYOUT: app shell with sidebar, panels with 1px borders, 6–8px corners, tables and badges. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f9,#0e0e11);--panel:light-dark(#ffffff,#17171b);--ink:light-dark(#18181b,#ededf0);--mut:light-dark(#71717a,#9c9ca6);--ln:light-dark(#ebebef,#26262c);--hov:light-dark(#f4f4f6,#202026);--th:light-dark(#fafafb,#1a1a1f);--pri:light-dark(#7a3f8f,#cfa6e0);--priInk:light-dark(#ffffff,#1b1020);--pribg:light-dark(#f5edf8,#2a1f31);--ok:light-dark(#0f7a43,#6ee0a3);--okbg:light-dark(#e7f7ee,#122a1d);--warn:light-dark(#94560a,#f4bb62);--warnbg:light-dark(#fff4e0,#2e2412);--bad:light-dark(#c0262d,#ff8c86);--badbg:light-dark(#fdeced,#331a1b);--info:light-dark(#2563c9,#93bbf7);--infobg:light-dark(#ebf2fd,#16233b);--sh:light-dark(0 1px 2px #1018280a,0 1px 2px #0006);--sh2:light-dark(0 10px 30px -10px #2b0f3a26,0 10px 30px -10px #000c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:600;letter-spacing:-.011em}h1{font-size:24px;letter-spacing:-.02em}h2{font-size:18px}h3{font-size:15px}
+p{margin:0 0 10px}a{color:var(--pri)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:36px;padding:0 14px;border-radius:9px;box-shadow:var(--sh);transition:background .15s,border-color .15s;border:1px solid var(--ln);background:var(--panel);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--hov)}.btn.p{background:linear-gradient(180deg,light-dark(#8a4ba0,#d6b0e6),var(--pri));border-color:var(--pri);color:var(--priInk);box-shadow:0 1px 2px #0002,inset 0 1px 0 #ffffff2e}.btn.p:hover{opacity:.9}.btn.sm{min-height:30px;padding:0 11px;font-size:13px;border-radius:8px}
+:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+input,select,textarea{min-height:38px;padding:6px 12px;border:1px solid var(--ln);border-radius:9px;box-shadow:var(--sh);background:var(--panel);width:100%}
+textarea{min-height:64px}
+label.l{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+.mut{color:var(--mut)}.sm{font-size:13px}.n{text-align:right;white-space:nowrap}.nw{white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:500;background:var(--hov);color:var(--ink);white-space:nowrap;line-height:20px}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.warn{background:var(--warnbg);color:var(--warn)}.badge.bad{background:var(--badbg);color:var(--bad)}.badge.info{background:var(--infobg);color:var(--info)}.badge.pri{background:var(--pribg);color:var(--pri)}
+.panel{background:var(--panel);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px;padding:14px 16px;border-bottom:1px solid var(--ln)}
+.pb{padding:16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{background:var(--th);font-size:12px;font-weight:500;color:var(--mut);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{padding:16px 18px;position:relative;overflow:hidden}.kpi span{font-size:12.5px;color:var(--mut);font-weight:500}.kpi b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;margin-top:4px}
+.tabs2{display:flex;gap:18px;border-bottom:1px solid var(--ln);margin-bottom:12px;overflow-x:auto}
+.tabs2 button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 0;font-weight:500;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tabs2 button.on{color:var(--ink);border-bottom-color:var(--pri)}
+.rw{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--ln)}.rw:last-child{border-bottom:0}
+.empty{padding:14px;color:var(--mut);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.kpi b{white-space:normal}.btn{min-height:40px;white-space:normal}input,select,textarea{font-size:16px;min-height:42px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a25dbb"/><stop offset="1" stop-color="#5e2c72"/></linearGradient>
+ <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#lgG)"/><g fill="#fff"><circle cx="16.5" cy="8.6" r="3.6"/><circle cx="13" cy="10.4" r="3"/><circle cx="20" cy="10.6" r="3"/><circle cx="15.5" cy="16.5" r="5.4"/><ellipse cx="9.6" cy="18.6" rx="4" ry="2.5"/></g><ellipse cx="20.2" cy="19.6" rx="2.7" ry="4.6" fill="#f3d9f7"/><circle cx="13.6" cy="15.6" r="1" fill="#5e2c72"/><circle cx="6.3" cy="18.3" r="1.1" fill="#5e2c72"/><path d="M11 25.5c1.8 1.3 5.2 1.3 7 0" stroke="#f3d9f7" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4.5" width="14" height="12.5" rx="2"/><path d="M3 8.5h14M7 2.5v4M13 2.5v4"/></g></symbol>
+ <symbol id="i-users" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><path d="M2.5 17c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M13.5 4.2a3 3 0 010 5.6M15.5 12.8c1 .6 1.7 2 2 4.2"/></g></symbol>
+ <symbol id="i-pay" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M2.5 8.5h15M6 12h3"/></g></symbol>
+ <symbol id="i-msg" viewBox="0 0 20 20"><path d="M3.5 5.5a2 2 0 012-2h9a2 2 0 012 2v6a2 2 0 01-2 2H9l-3.5 3v-3h0a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+ <symbol id="i-star" viewBox="0 0 20 20"><path d="M10 2.8l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5L2.8 8l5-.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 20 20"><path d="M11 2.5L4.5 11h5l-1 6.5 6.5-8.5h-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+ <symbol id="i-search" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></g></symbol>
+ <symbol id="i-check" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3L15 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<style>
+.demo{position:sticky;top:0;z-index:50;background:light-dark(#ffffffd9,#17171bd9);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--ln)}
+.demo .in{display:flex;align-items:center;gap:10px 18px;padding:10px 18px;flex-wrap:wrap}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.lg svg{width:34px;height:34px;flex:none}.lg b{font-weight:700;font-size:15px;letter-spacing:-.015em;line-height:1.1;white-space:nowrap}.lg small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+.demo nav{display:flex;gap:2px;overflow-x:auto;flex:0 1 auto;margin:0 auto;padding:3px;background:var(--hov);border:1px solid var(--ln);border-radius:11px;scrollbar-width:none}
+.demo nav a{flex:none;padding:6px 13px;border-radius:8px;color:var(--mut);text-decoration:none;white-space:nowrap;font-weight:500;font-size:13.5px}
+.demo nav a:hover{color:var(--ink)}.demo nav a.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px #0000001f}
+@media(max-width:900px){.demo nav{order:3;flex-basis:100%;margin:0}}
+@media(max-width:600px){.demo{position:static}}
+</style>
+<div class="demo"><div class="in"><a class="lg" href="#admin"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Canine House of Style</b><small>Salon suite</small></span></a>
+ <nav id="tabs"><a href="#admin" data-v="admin">Salon admin</a><a href="#site" data-v="site">Website add-ons</a><a href="#book" data-v="book">Booking page</a><a href="#portal" data-v="portal">Client portal</a><a href="#research" data-v="research">Review research</a></nav>
+ <button class="btn p sm" id="tourBtn">Guided tour</button></div></div>
+
+<!-- ADMIN -->
+<style>
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 58px)}
+.side{background:var(--panel);border-right:1px solid var(--ln);padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 6px 14px}
+.logo{flex:none;width:34px;height:34px}
+.brand{padding:2px 10px 14px}.brand b{display:block;font-size:13px;line-height:1.3}.brand span{font-size:11.5px;color:var(--mut)}
+.side button{min-height:38px;display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:9px;padding:0 10px;color:var(--mut);font-weight:500;cursor:pointer;text-align:left}
+.side button svg{width:17px;height:17px;flex:none}
+.side button:hover{background:var(--hov);color:var(--ink)}.side button.on{background:var(--pribg);color:var(--pri)}
+.side .ct{margin-left:auto;font-size:11px;font-weight:600;background:var(--pri);color:var(--priInk);border-radius:9px;padding:0 6px;line-height:18px}
+.side .me{margin-top:auto;display:flex;gap:8px;align-items:center;padding:10px 6px 0;border-top:1px solid var(--ln);font-size:13px}
+.av{flex:none;width:28px;height:28px;border-radius:50%;background:var(--hov);display:grid;place-items:center;font-size:11px;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 26px 6px}
+.top .sr{position:relative;width:240px}.top .sr svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--mut)}.top .sr input{padding-left:30px}
+.work{padding:16px 26px 60px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.stackp{display:grid;gap:16px}
+.prep{display:flex;gap:4px;flex-wrap:wrap}
+.sw{flex:none;width:36px;height:20px;border-radius:10px;border:0;background:var(--ln);position:relative;cursor:pointer;margin-top:2px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on{background:var(--pri)}.sw.on::after{left:19px}
+.bars div{display:grid;grid-template-columns:22px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13px;padding:3px 0}
+.bars i{display:block;height:8px;border-radius:2px;background:var(--pri)}.bars i.lo{background:var(--bad)}
+.reply{margin-top:8px;padding:8px 10px;background:var(--hov);border-radius:6px;font-size:13px}
+@media(max-width:1180px){.split{grid-template-columns:1fr}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ln);padding:6px}.side button{flex:none}.brand,.side .me{display:none}.top .sr{width:100%}}
+</style>
+<section class="view" id="v-admin"><div class="app"><aside class="side" id="side"></aside><main><div class="top" id="top"></div><div class="work" id="work"></div></main></div></section>
+
+<!-- WEBSITE ADD-ONS -->
+<style>
+.page{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+.page>h1{margin-bottom:4px}.lede{color:var(--mut);max-width:60em;margin-bottom:18px}
+.browser{border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh2);overflow:hidden;background:#fff;color:#161312}
+.bchrome{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#efefef;font-size:12px;color:#666;border-bottom:1px solid #ddd}.bchrome i{width:9px;height:9px;border-radius:50%;background:#ccc}.bchrome span{margin-left:8px;background:#fff;border-radius:4px;padding:2px 10px;flex:1;max-width:320px}
+.mnav{background:#161312;display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,36px);padding:12px;color:#fff;flex-wrap:wrap;font-size:15px}
+.mnav .lav{background:#d8c4e0;color:#161312;border:1px solid #161312;border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none}
+.mbody{padding:26px 16px 22px;text-align:center}
+.plaque{width:150px;height:150px;margin:0 auto 14px;border:3px solid #161312;padding:8px;background:#fff}
+.plaque div{height:100%;background:linear-gradient(160deg,#fccadd 55%,#d8c4e0 55%);display:grid;place-items:center;font-family:Georgia,serif;font-size:14px;line-height:1.2}
+.mbody h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:34px;margin:6px 0}
+.mbody p{color:#504e4d}
+.mstrip{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;margin-top:16px;padding:10px;border-top:1px solid #eee;font-size:13px}
+.mstrip .it{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.mstrip .it .pin{margin:0}@media(max-width:600px){.mstrip{flex-direction:column;align-items:center}}
+.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#6b3d7a;color:#fff;font-size:11px;font-weight:700;margin:0 4px;vertical-align:middle;font-family:system-ui,sans-serif}
+.addg{display:grid;gap:12px}.addg4{grid-template-columns:repeat(4,minmax(0,1fr))}.addg3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.addg4{grid-template-columns:repeat(2,minmax(0,1fr))}.addg3{grid-template-columns:1fr}}@media(max-width:560px){.addg4{grid-template-columns:1fr}}.addc{background:var(--panel);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;position:relative}.addc .pin{position:absolute;top:12px;right:12px;margin:0}.addc h3{padding-right:26px;margin-bottom:6px}.addc p{color:var(--mut);font-size:13px;flex:1}.addc .ans{border-top:1px solid var(--ln);padding-top:9px;font-size:13px}.addc .ans span{display:block;font-size:11px;font-weight:600;text-transform:none;margin-bottom:1px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+ol.st{margin:0;padding:0 0 0 18px}ol.st li{padding:6px 0}
+@media(max-width:800px){.g2{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-site"><div class="page">
+ <h1>Website add-ons</h1><p class="lede">Their current site (Wix) stays as it is. It ends at a phone number today. Numbered markers show what we add.</p>
+ <div class="browser" id="s-mock">
+  <div class="bchrome"><i></i><i></i><i></i><span>thecaninehouseofstyle.com</span></div>
+  <div class="mnav"><span style="text-decoration:underline">Home</span><span>About</span><span>Services</span><span>Gallery</span><span>Contact</span><span><a class="lav" href="#book">Book online</a><span class="pin">1</span></span></div>
+  <div class="mbody"><div class="plaque"><div>The Canine<br>House<br><i>of Style</i></div></div><h2>Stress-Free Grooming</h2><p>Calm, patient, hand-finished grooming on Cheshire Bridge Road.</p>
+   <div class="mstrip"><span class="it"><span class="pin">2</span>Mon–Fri 8:00 am–4:30 pm · Prices from $15</span><span class="it">(404) 320-4222</span><span class="it"><span class="pin">3</span>4.4 on Google · 114 reviews</span><span class="it"><span class="pin">4</span>Pickup and drop-off available</span></div></div>
+ </div>
+ <div id="s-add" style="margin-top:22px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px"><h2>What we add</h2><span class="mut sm">Each item traces back to a review or a gap on the current site. Numbers match the markers above.</span></div><div class="mut sm" style="margin:0 0 8px;font-weight:600">On the website</div><div class="addg addg4"><div class="addc"><span class="pin">1</span><h3>Book online button</h3><p>On every page. Opens the booking page with live slots per groomer.</p><div class="ans"><span class="mut">Answers</span>Appointments written down for the wrong day</div></div><div class="addc"><span class="pin">2</span><h3>Hours and prices</h3><p>Missing from the site today. The same hours drive booking and reminders.</p><div class="ans"><span class="mut">Answers</span>Surprise flea-bath and shave-down charges</div></div><div class="addc"><span class="pin">3</span><h3>Google rating and review requests</h3><p>Shows the real rating and asks happy clients for a review after pickup.</p><div class="ans"><span class="mut">Answers</span>1 new review in 12 months, 0 replies</div></div><div class="addc"><span class="pin">4</span><h3>Pickup and drop-off</h3><p>Optional at booking, with driver texts and a run list in the admin.</p><div class="ans"><span class="mut">Answers</span>Owners who can't make the 4:30 pickup</div></div></div><div class="mut sm" style="margin:16px 0 8px;font-weight:600">Behind the button</div><div class="addg addg3"><div class="addc"><h3>Style photo at booking</h3><p>Reference photo and length, shown to the groomer on the schedule.</p><div class="ans"><span class="mut">Answers</span>Cuts that didn't match the request</div></div><div class="addc"><h3>Report card before pickup</h3><p>Coat, skin, nails and any nick, sent to the owner with photos.</p><div class="ans"><span class="mut">Answers</span>Injuries the owner wasn't told about</div></div><div class="addc"><h3>Texts and inbox</h3><p>Reminders, live status and two-way messages instead of phone calls.</p><div class="ans"><span class="mut">Answers</span>Phone not answered</div></div></div></div>
+ <div class="g2" id="s-taxi">
+  <div class="panel"><div class="ph"><h3>Pickup and drop-off</h3><span class="badge pri">new service</span></div><div class="pb"><ol class="st"><li>Owner ticks "Pickup and drop-off" when booking and adds the address and any gate code.</li><li>"Driver on the way" text about 15 minutes before pickup.</li><li>Report card first, then a text when the dog leaves the salon for home.</li></ol><p class="mut sm" style="margin:8px 0 0">Suggested fee $20 round trip within 5 miles. The salon sets the price and area.</p></div></div>
+  <div class="panel"><div class="ph"><h3>How it connects</h3></div><div class="pb"><p>One Wix button pointing to <b>book.thecaninehouseofstyle.com</b>. Nothing else on the current site changes.</p><p class="mut sm" style="margin:0">The booking page, admin and client portal run on our side; the salon logs in from the front-desk tablet.</p></div></div>
+ </div>
+</div></section>
+
+<!-- BOOKING -->
+<style>
+.bhead{background:var(--panel);border-bottom:1px solid var(--ln)}.bhead .logo{width:40px;height:40px}
+.bhead .in{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;gap:12px;align-items:center}
+.bk{max-width:1000px;margin:0 auto;padding:18px 20px 30px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.stepper{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid var(--ln);overflow-x:auto}
+.stepper span{flex:none;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.stepper i{font-style:normal;width:20px;height:20px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font-size:11px}
+.stepper span.on{color:var(--ink);font-weight:600}.stepper span.on i{background:var(--pri);border-color:var(--pri);color:var(--priInk)}
+.stepper span.dn i{background:var(--okbg);border-color:var(--okbg);color:var(--ok)}
+.stepper span+span::before{content:"";width:16px;height:1px;background:var(--ln);margin-right:6px}
+.q{font-weight:600;margin:14px 0 6px}
+.list{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--ln);border-radius:11px;transition:border-color .15s,background .15s;background:var(--panel);padding:9px 12px;cursor:pointer}
+.opt:hover{background:var(--hov)}.opt .rd{flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mut);margin-top:2px}
+.opt.cb .rd{border-radius:4px}.opt.on{border-color:var(--pri);background:var(--pribg)}.opt.on .rd{border:5px solid var(--pri)}.opt.cb.on .rd{border:0;background:var(--pri)}
+.opt .tx{flex:1}.opt .tx span{display:block;font-size:13px;color:var(--mut)}.opt .pr{font-weight:500;white-space:nowrap}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.day{flex:none;width:86px;border:1px solid var(--ln);border-radius:11px;background:var(--panel);padding:6px;text-align:center;cursor:pointer;font-size:13px}
+.day b{display:block}.day span{color:var(--mut);font-size:12px}.day.on{border-color:var(--pri);background:var(--pribg)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px;margin-top:10px}
+.slot{min-height:38px;border:1px solid var(--ln);border-radius:9px;background:var(--panel);cursor:pointer;font-weight:500}
+.slot.on{background:var(--pri);border-color:var(--pri);color:var(--priInk)}.slot:disabled{color:var(--mut);text-decoration:line-through;cursor:not-allowed;background:var(--hov)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--ln);cursor:pointer}
+.chk input{width:16px;height:16px;min-height:0;flex:none;margin-top:3px;accent-color:#6b3d7a}
+.sum .row{display:flex;justify-content:space-between;gap:10px;padding:7px 14px;border-bottom:1px solid var(--ln)}
+.sum .tot{font-weight:600;font-size:16px;border:0}
+.err{color:var(--bad);font-size:13px;min-height:20px;margin-top:8px}
+.foot{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;border-top:1px solid var(--ln)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.binfo{max-width:1000px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.bk,.binfo{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-book">
+ <div class="bhead"><div class="in"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><div><b>The Canine House of Style</b><div class="mut sm">2206 Cheshire Bridge Rd NE · Mon–Fri 8:00–4:30 · 4.4 on Google</div></div><span class="mut sm" style="margin-left:auto">book.thecaninehouseofstyle.com</span></div></div>
+ <div class="bk" id="bkWrap"><div class="panel" id="bkMain"></div><aside class="panel sum" id="bkSum"></aside></div>
+ <div class="binfo">
+  <div class="panel" id="s-price"><div class="ph"><h3>Prices</h3><span class="mut sm">from the salon's menu</span></div><div class="pb"><label class="l" for="pfBreed">Breed or coat</label><select id="pfBreed"></select><p class="mut sm" id="pfNote" style="margin:8px 0 0"></p></div><table><tbody id="pfRows"></tbody></table></div>
+  <div class="panel"><div class="ph"><h3>House rules</h3></div><table><tbody>
+   <tr><td><b>Flea and tick</b></td><td>A preventative is required. If pests are found, a flea bath is added ($10 small, $15 large).</td></tr>
+   <tr><td><b>Coat</b></td><td>Poodles and doodles arrive brushed out. Matted coats are shaved evenly at the normal price.</td></tr>
+   <tr><td><b>Timing</b></td><td>Arrive on time. Full grooms take 4–6 hours. Pick up by 4:30 pm.</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<!-- PORTAL -->
+<style>
+.pt{max-width:1000px;margin:0 auto;padding:18px 20px 60px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.track{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:12px 0}
+.track div{font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.track i{width:22px;height:22px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;background:var(--panel)}
+.track i svg{width:14px;height:14px}
+.track .dn i{background:var(--pri);border-color:var(--pri);color:var(--priInk)}.track .dn{color:var(--ink)}.track .cur i{border:2px solid var(--pri)}.track .cur{color:var(--ink);font-weight:600}
+.ph2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 14px 0}
+.ph2 div{aspect-ratio:4/3;border-radius:6px;background:var(--hov);display:grid;place-items:center;color:var(--mut);font-size:12px;border:1px dashed var(--ln)}
+.chat{display:grid;gap:6px;padding:12px 14px}.chat p{margin:0;padding:7px 10px;border-radius:8px;max-width:88%;font-size:13px}
+.chat .me{background:var(--pri);color:var(--priInk);justify-self:end}.chat .them{background:var(--hov)}
+@media(max-width:820px){.pt{grid-template-columns:1fr}.track{grid-template-columns:repeat(3,1fr);row-gap:10px}}
+</style>
+<section class="view" id="v-portal">
+ <div class="bhead"><div class="in"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><div><b>My account</b><div class="mut sm">The Canine House of Style</div></div><div class="av" style="margin-left:auto">JR</div><span class="sm">Jordan Reyes</span></div></div>
+ <div class="pt" id="ptWrap"></div>
+</section>
+
+<!-- RESEARCH -->
+<section class="view" id="v-research"><div class="page" id="rsWrap"></div></section>
+
+<!-- MODAL, TOUR, TOAST -->
+<style>
+#modal{position:fixed;inset:0;z-index:70;background:#0006;display:none;align-items:center;justify-content:center;padding:16px}
+#modal .box{background:var(--panel);border:1px solid var(--ln);border-radius:16px;width:min(480px,100%);max-height:90vh;overflow:auto;box-shadow:0 12px 40px #0004}
+#modal .fld{margin-bottom:12px}
+#hole{position:fixed;z-index:80;border-radius:14px;border:2px solid var(--pri);box-shadow:0 0 0 9999px #0005;pointer-events:none;transition:all .2s;display:none}
+#pop{position:fixed;z-index:85;right:18px;bottom:18px;width:min(370px,calc(100vw - 24px));background:var(--panel);color:var(--ink);border:1px solid var(--ln);border-radius:16px;box-shadow:0 12px 40px #0005;display:none}
+#pop .pbd{padding:14px 16px}#pop .k{font-size:12px;color:var(--mut);margin-bottom:4px}#pop h3{margin-bottom:6px}
+#pop .why{margin:8px 0;padding:8px 10px;background:var(--hov);border-radius:6px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#18181b;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;z-index:90;max-width:min(92vw,440px);display:none;box-shadow:0 6px 20px #0004}
+</style>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+<div id="hole"></div><div id="pop" role="dialog" aria-live="polite"></div><div class="toast" id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n==null?'Quote':'$'+n.toLocaleString('en-US');
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fromKey=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtD=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const isWk=d=>d.getDay()>0&&d.getDay()<6;
+let TODAY=new Date();TODAY.setHours(0,0,0,0);while(!isWk(TODAY))TODAY=addDays(TODAY,1);const TK=dkey(TODAY);
+const nextBiz=(f,n)=>{const o=[];let d=new Date(f);while(o.length<n){if(isWk(d))o.push(new Date(d));d=addDays(d,1)}return o};
+const prevBiz=(f,n)=>{let d=new Date(f),c=0;while(c<n){d=addDays(d,-1);if(isWk(d))c++}return d};
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};const pick=a=>a[Math.floor(rnd()*a.length)];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+const t2m=t=>{const [h,m]=t.split(':').map(Number);return (h<7?h+12:h)*60+m};
+const m2t=m=>{let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h>12?h-12:h;return h+':'+String(mm).padStart(2,'0')+' '+ap};
+
+/* catalogue: salon's public menu */
+const BREEDS=[{n:'Standard Poodle',sz:'L',p:[55,70,100],poodle:1,curly:1},{n:'Goldendoodle',sz:'L',p:[50,60,70],curly:1},{n:'Labradoodle',sz:'L',p:[50,60,70],curly:1},{n:'Golden Retriever',sz:'L',p:[55,55,70]},{n:'Newfoundland',sz:'G',p:[90,100,125]},{n:'Yorkshire Terrier',sz:'S',p:[25,40,50]},{n:'Short-hair, under 25 lb',sz:'S',p:[15,null,null],sh:1},{n:'Short-hair, 25–45 lb',sz:'L',p:[20,null,null],sh:1},{n:'Short-hair, 46–60 lb',sz:'L',p:[25,null,null],sh:1},{n:'Short-hair, 61 lb and up',sz:'L',p:[30,null,null],sh:1},{n:'Other breed (quoted at drop-off)',sz:'S',p:[null,null,null]}];
+const SVC=['Bath','Mini groom','Full body trim'];
+const STYLES=[{n:'Kennel clip',p:110,d:'¼–¾ inch all over'},{n:'Miami',p:125,d:'¼ inch body, scissored bracelets'},{n:'Lamb',p:140,d:'Fuller legs, ¼–½ inch body'},{n:'Long, 1 inch+',p:175,d:'Any longer body cut'}];
+const LENGTHS=['Short and tidy','Medium, keep shape','Just a trim, keep length'];
+const ADDONS=[{id:'flea',n:'Flea and tick bath',p:b=>b.sz==='S'?10:15},{id:'file',n:'Nail filing (over 15 lb)',p:()=>10},{id:'teeth',n:'Teeth brushing',p:()=>10},{id:'spa',n:'Full spa',p:()=>18}];
+const GROOMERS=[{id:'barry',n:'Barry',role:'Owner, poodle specialist',fee:50,cap:4},{id:'tasha',n:'Tasha',role:'Groomer (sample)',fee:0,cap:5},{id:'luis',n:'Luis',role:'Groomer (sample)',fee:0,cap:5}];
+const SLOTS=['8:00','8:30','9:00','9:30','10:00','10:30'];
+const STAT=['Booked','Checked in','Bath','Drying','Styling','Ready','Picked up'];
+const dur=(b,s)=>s===0?(b.poodle||b.sz==='G'?240:180):(b.poodle?360:b.sz==='S'?240:300);
+const TAXI=20;
+const priceOf=a=>{const b=BREEDS[a.breed];let base=a.svc===2&&b.poodle&&a.style!=null?STYLES[a.style].p:b.p[a.svc];if(base==null)return null;let t=base+(a.addons||[]).reduce((s,id)=>s+ADDONS.find(x=>x.id===id).p(b),0);if(a.groomer==='barry')t+=50;if(a.taxi)t+=TAXI;return t};
+const gName=id=>GROOMERS.find(g=>g.id===id).n;
+
+/* sample data */
+const FIRST=['Jordan','Priya','Marcus','Elena','Devon','Grace','Hank','Aisha','Ben','Carla','Omar','Leah','Nate','Sofia','Tom','Rita','Kyle','Mina'];
+const LAST=['Reyes','Shah','Bell','Novak','Price','Kim','Ward','Okafor','Lowe','Diaz','Haddad','Stone','Park','Ruiz','Ford','Moss','Grant','Cho'];
+const PETS=['Juniper','Biscuit','Otis','Pepper','Luna','Winston','Rosie','Bear','Coco','Ziggy','Hazel','Maple','Teddy','Olive','Louie','Nala','Gus','Pippa','Milo','Daisy','Rocky','Ivy','Bella','Charlie','Sadie','Murphy','Penny','Toby','Willow','Baxter','Lola','Finn','Ruby','Oscar','Stella','Benny','Mabel','Archie'];
+const clients=[],appts=[],msgs=[],waitlist=[],reports=[];let cid=1,aid=1,pid=1;
+FIRST.forEach((f,i)=>{const c={id:cid++,name:f+' '+LAST[i],phone:'(404) 555-'+String(1100+i*37).slice(-4),email:f.toLowerCase()+'@example.com',pets:[],pref:pick(['Text','Text + email','Text']),card:rnd()>.35};const np=rnd()>.75?2:1;for(let k=0;k<np;k++)c.pets.push({id:pid++,name:PETS[(i*2+k)%PETS.length],breed:Math.floor(rnd()*10),notes:pick(['Teddy face, keep ears long','Nervous with dryers, go slow','Short summer trim','Sensitive skin, no clipper close to belly','Wiggly for nails','Keep tail pom full'])});clients.push(c)});
+const jordan=clients[0];jordan.card=true;jordan.pref='Text + email';jordan.pets=[{id:pid++,name:'Juniper',breed:0,notes:'Lamb cut, ½ inch body, round topknot. Hand dry only.'},{id:pid++,name:'Mochi',breed:5,notes:'Puppy cut, keep face round.'}];
+const allPets=()=>clients.flatMap(c=>c.pets.map(p=>({c,p})));
+const cOf=id=>clients.find(c=>c.id===id);const petOf=a=>cOf(a.cid).pets.find(p=>p.id===a.pid);
+function mk(c,p,date,time,g,svc,status,pay){const b=BREEDS[p.breed];const a={id:aid++,cid:c.id,pid:p.id,date,time,groomer:g,breed:p.breed,svc,style:b.poodle&&svc===2?2:null,len:Math.floor(rnd()*3),addons:rnd()>.65?[pick(['teeth','spa'])]:[],status,flea:rnd()>.1,brushed:b.curly?rnd()>.3:true,photo:rnd()>.45,taxi:rnd()>.78,pay};a.price=priceOf(a)??65;appts.push(a);return a}
+const days=[];for(let i=10;i>=1;i--)days.push(prevBiz(TODAY,i));days.push(TODAY);nextBiz(addDays(TODAY,1),5).forEach(d=>days.push(d));
+const used=new Set();
+days.forEach(d=>{const k=dkey(d),past=d<TODAY,isT=k===TK;GROOMERS.forEach(g=>{const n=isT?g.cap-1:Math.max(1,g.cap-1-Math.floor(rnd()*2));SLOTS.slice(0,n).forEach((t,ix)=>{const cp=pick(allPets());if(cp.c===jordan||used.has(k+cp.p.id))return;used.add(k+cp.p.id);
+ let st=past?6:isT?Math.max(0,5-ix-(g.id==='luis'?1:0)):0;
+ let pay={status:'paid',method:pick(['Card on file','Visa','Mastercard','Pay link']),on:k};
+ if(past&&rnd()<.15)pay={status:rnd()>.5?'overdue':'pending',method:null,sent:rnd()>.5?1:0};
+ if(!past)pay={status:'pending',method:null};
+ if(isT&&st===5&&rnd()>.5)pay={status:'paid',method:'Card on file',on:k};
+ mk(cp.c,cp.p,k,t,g.id,BREEDS[cp.p.breed].sh?0:pick([1,2,2,0]),st,pay)})})});
+const jA=mk(jordan,jordan.pets[0],TK,'8:00','barry',2,4,{status:'pending',method:null});jA.style=2;jA.addons=['spa'];jA.price=priceOf(jA);jA.brushed=true;jA.flea=true;jA.taxi=false;jA.price=priceOf(jA);
+{const T0=appts.filter(a=>a.date===TK&&a!==jA);let z=T0.find(a=>a.status===0);if(!z){z=T0.sort((a,b)=>t2m(b.time)-t2m(a.time))[0];z.status=0}const r=T0.find(a=>a.status===5);[z,r].forEach(a=>{if(a){a.taxi=true;a.price=priceOf(a)??a.price}})}jA.photo=true;jA.len=1;
+const p1=dkey(prevBiz(TODAY,30));mk(jordan,jordan.pets[1],p1,'8:30','tasha',2,6,{status:'paid',method:'Card on file',on:p1});
+const p2=dkey(prevBiz(TODAY,42));const jo=mk(jordan,jordan.pets[0],p2,'8:00','barry',2,6,{status:'paid',method:'Card on file',on:p2});jo.style=2;
+appts.filter(a=>a.status>=5).forEach(a=>reports.push({aid:a.id,mats:a.brushed?'None':'Light, shaved evenly',skin:'Healthy',nails:'Trimmed and filed',issue:'',note:'Calm on the table. Style notes saved.'}));
+reports.push({aid:jo.id,mats:'None',skin:'Healthy',nails:'Trimmed and filed',issue:'',note:'Lamb cut, ½ inch body. Topknot rounded.'});
+const now=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+function log(cid,kind,body,state='sent',when,from='salon'){msgs.unshift({cid,kind,body,state,when:when||('Today '+now()),ch:cOf(cid).pref.startsWith('Text')?'Text':'Email',from})}
+appts.filter(a=>a.date===TK).forEach(a=>{const p=petOf(a);log(a.cid,'Reminder',`${p.name} is booked for ${a.time} today with ${gName(a.groomer)}. Please arrive on time.`,'sent','Today 6:30 am');if(a.status===5)log(a.cid,'Ready',`${p.name} is ready! Report card and photos are in your portal. Pick up by 4:30 pm.`,'sent','Today 12:40 pm')});
+const tmw=nextBiz(addDays(TODAY,1),1)[0];
+appts.filter(a=>a.date===dkey(tmw)).forEach(a=>{const p=petOf(a);log(a.cid,'Prep',`${p.name}'s groom is tomorrow at ${a.time}. Please check flea and tick prevention${BREEDS[a.breed].curly?' and brush out any tangles':''}.`,'scheduled','Today 5:00 pm')});
+appts.filter(a=>a.pay.status==='overdue').forEach(a=>log(a.cid,'Payment',`Reminder: ${money(a.price)} is due for ${petOf(a).name}'s visit on ${fmtD(fromKey(a.date))}. Pay here: pay.chs.demo/${a.id}`,'sent','Yesterday 10:00 am'));
+log(clients[5].id,'Inbox','Hi, can Pepper get the same cut as last time but a bit shorter on the ears?','sent','Today 7:52 am','client');
+log(clients[9].id,'Inbox','Running 15 min late for drop-off, sorry!','sent','Today 8:05 am','client');
+[[3,'Any groomer','Next opening, mornings'],[7,'Barry','Next open slot'],[11,'Any groomer','This week']].forEach(([i,g,w])=>waitlist.push({cid:clients[i].id,pet:clients[i].pets[0].name,g,w,offered:false}));
+
+/* real review data (Google, read Dec 2026) */
+const GSTARS=[12,2,2,5,93];
+const REVIEWS=[
+ {s:1,when:'9 months ago',theme:'Cut did not match the photo',sum:'Owner showed reference photos; the cut came back patchy and uneven, and the dog smelled of smoke.'},
+ {s:1,when:'2 years ago',theme:'Injury not disclosed',sum:'Both ears were cut and bleeding; nobody mentioned it at pickup, and the follow-up phone call turned into shouting.'},
+ {s:1,when:'2 years ago',theme:'Shaved too short',sum:'A long-time client says the dog was shaved so short his skin was irritated, with nicks and an uneven face.'},
+ {s:1,when:'3 years ago',theme:'Booking mix-up',sum:'Booked by phone for one date, put down for another, and lost the original appointment after taking a day off work.'},
+ {s:1,when:'4 years ago',theme:'Late injury notice',sum:'Ear was cut; the owner paid the vet bill but the client only found out hours later.'},
+ {s:1,when:'4 years ago',theme:'Phone not answered',sum:'Could not reach the salon by phone while they had the dog.'}];
+const PAINS=[
+ ['Owners who can\'t make drop-off or the 4:30 pickup','Yelp highlights mention an owner asking the salon to load the dog into the car for a family member. Grooms take 4–6 hours and the salon closes at 4:30 on weekdays.','Pickup and drop-off as a booking option, with driver texts and a run list in the admin','site'],
+ ['The website ends at a phone number','New Wix site (credited to Lorebrand Creative, 2026): no online booking, no hours, no prices; the contact page says appointments are by phone only. 3 hand-picked testimonials and an empty carousel.','Keep the site. Add a Book online button, hours, prices and a Google reviews block linked to our booking page','site'],
+ ['Cut didn\'t match what the owner asked for','At least 4 Google reviews: photos shown but the cut came back patchy; "barely got a haircut"; shaved too short; uneven face. Facebook has a similar complaint about a $60 cut.','Reference photo and length chosen at booking, shown on the groomer\'s list; style notes saved per dog','book'],
+ ['Injuries not told to the owner straight away','3 reviews mention cut ears or bleeding. Two say the owner found out late or not at all.','Report card before pickup with a "nicks or injuries" field; incident texts go out at once and the manager is flagged','admin'],
+ ['Phone problems: no answer, a shouting match','"They don\'t answer the phone"; a groomer started yelling when the owner called about an injury.','Two-way texting inbox, live status updates and a "running late" button','portal'],
+ ['Booking mix-ups','2 reviews: the appointment was written down for the wrong day and the slot was lost.','Online booking with live slots and an instant confirmation of the exact date','book'],
+ ['Reviews have gone quiet and none are answered','114 Google reviews but only 1 in the last 12 months (a 1-star). No owner replies anywhere.','Automatic review request after a clean report card; reply drafts in the admin','admin'],
+ ['Matting and flea surprises','The menu says matted poodles and doodles are shaved at full price and pests mean an extra bath.','Coat question and flea check at booking, a 48-hour prep text, rules on the website','site'],
+ ['Hours don\'t match','Google lists Mon–Fri 8:00–4:30. The old menu says 7:30–7:00.','One source of truth: the website, booking slots and reminders all use the same hours','site'],
+ ['Strength to lead with','93 five-star reviews. Barry is named in 17 and kind staff in 18. Praised for poodles, anxious dogs and long-time loyalty.','Barry as a bookable option, poodle style menu, a calm and personal tone','site']];
+
+/* router */
+const VIEWS=['admin','site','book','portal','research'];
+function go(v){if(!VIEWS.includes(v))v='admin';document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));R[v]();if(!tour.on)scrollTo(0,0)}
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const B=(t,c='')=>`<span class="badge ${c}">${t}</span>`;
+const STC=['','info','info','info','info','ok',''];
+const NEXT=['Check in','Start bath','Start drying','Start styling','Mark ready','Picked up'];
+
+/* ============ ADMIN ============ */
+let sub='today',payF='due',msgF='all',cq='',pq='';
+const SUBS=[['today','Today','i-cal'],['customers','Customers','i-users'],['payments','Payments','i-pay'],['messages','Messages','i-msg'],['reviews','Reviews','i-star'],['auto','Automations','i-bolt']];
+const due=()=>appts.filter(a=>a.pay.status!=='paid'&&(a.date<TK||(a.date===TK&&a.status>=5)));
+const inbox=()=>msgs.filter(m=>m.from==='client'&&!m.done);
+function admin(){const dn=due().length,ib=inbox().length;
+ $('#side').innerHTML=`<div class="brand"><div><span>Location</span><b>Cheshire Bridge, Atlanta</b></div></div>`+SUBS.map(([k,l,ic])=>`<button data-s="${k}" class="${sub===k?'on':''}"><svg><use href="#${ic}"/></svg>${l}${k==='payments'&&dn?`<span class="ct">${dn}</span>`:''}${k==='messages'&&ib?`<span class="ct">${ib}</span>`:''}</button>`).join('')+`<div class="me"><div class="av">FD</div><div>Front desk<br><span class="mut">Barry's salon</span></div></div>`;
+ const title=SUBS.find(s=>s[0]===sub)[1];
+ $('#top').innerHTML=`<div><h1>${title}</h1><div class="mut sm">${fmtD(TODAY)}</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="sr"><svg><use href="#i-search"/></svg><input id="gsearch" placeholder="Search owners or dogs" aria-label="Search owners or dogs"></div><a class="btn p" href="#book">New booking</a></div>`;
+ $('#gsearch').onkeydown=e=>{if(e.key==='Enter'){cq=e.target.value;sub='customers';admin()}};
+ ({today:aToday,customers:aCust,payments:aPay,messages:aMsg,reviews:aRev,auto:aAuto})[sub]()}
+function prepCell(a){const b=BREEDS[a.breed],o=[];
+ o.push(a.flea?B('Flea ok','ok'):B('Flea not confirmed','bad'));
+ if(b.curly)o.push(a.brushed?B('Brushed','ok'):B('Shave agreed','warn'));
+ if(a.photo)o.push(B('Style photo','pri'));
+ if(a.taxi)o.push(B('Pickup','info'));
+ if(a.groomer==='barry')o.push(B('Barry request'));
+ const rp=reports.find(r=>r.aid===a.id);if(rp&&rp.issue)o.push(B('Incident','bad'));
+ return `<div class="prep">${o.join('')}</div>`}
+function sched(a){const c=cOf(a.cid),p=petOf(a),b=BREEDS[a.breed];
+ return `<tr><td class="nw"><b>${a.time}</b><br><span class="mut sm">ready ~${m2t(t2m(a.time)+dur(b,a.svc))}</span></td><td><b>${esc(p.name)}</b> <span class="mut sm">${esc(b.n)}</span><br><span class="sm">${esc(c.name)}</span></td><td>${a.style!=null&&b.poodle?STYLES[a.style].n+' cut':SVC[a.svc]}<br><span class="mut sm">${gName(a.groomer)} · ${LENGTHS[a.len]}</span></td><td>${prepCell(a)}</td><td>${B(STAT[a.status],STC[a.status])}<br><span class="mut sm">${money(a.price)} · ${a.pay.status==='paid'?'paid':'unpaid'}</span></td><td class="n">${a.status<6?`<button class="btn sm ${a.status===4?'p':''}" data-adv="${a.id}">${NEXT[a.status]}</button>`:''}</td></tr>`}
+function msgRow(m){return `<div class="rw"><div style="flex:1"><div class="sm"><b>${esc(cOf(m.cid).name)}</b> <span class="mut">· ${m.from==='client'?'from owner':m.kind} · ${m.state==='sent'?'':'scheduled '}${esc(m.when)}</span></div><div class="sm">${esc(m.body)}</div></div>${m.from==='client'&&!m.done?`<button class="btn sm" data-reply="${msgs.indexOf(m)}">Reply</button>`:''}</div>`}
+function aToday(){const t=appts.filter(a=>a.date===TK).sort((a,b)=>t2m(a.time)-t2m(b.time)||a.groomer.localeCompare(b.groomer)),d=due(),runs=t.filter(a=>a.taxi);
+ $('#work').innerHTML=`<div class="kpis" id="kpi"><div class="panel kpi"><span>Dogs booked</span><b>${t.length}</b></div><div class="panel kpi"><span>In the salon</span><b>${t.filter(a=>a.status>=1&&a.status<5).length}</b></div><div class="panel kpi"><span>Ready for pickup</span><b>${t.filter(a=>a.status===5).length}</b></div><div class="panel kpi"><span>Expected today</span><b>${money(t.reduce((s,a)=>s+a.price,0))}</b></div><div class="panel kpi"><span>Payments due</span><b>${money(d.reduce((s,a)=>s+a.price,0))}</b></div></div>
+ <div class="split"><div class="panel" id="tList"><div class="ph"><h3>Schedule</h3><span class="mut sm">${t.length} appointments · 3 groomers</span></div><div class="scroll"><table class="stack"><thead><tr><th>Drop-off</th><th>Dog / owner</th><th>Service</th><th>Prep</th><th>Status</th><th></th></tr></thead><tbody>${t.map(sched).join('')}</tbody></table></div></div>
+ <div class="stackp">
+  <div class="panel" id="tIn"><div class="ph"><h3>Inbox</h3>${B(inbox().length+' new',inbox().length?'pri':'')}</div>${inbox().map(msgRow).join('')||'<div class="empty">No new messages.</div>'}</div>
+  <div class="panel" id="tTaxi"><div class="ph"><h3>Pickup and drop-off</h3><span class="mut sm">${runs.length} runs</span></div>${runs.map(a=>{const st=a.ts||['Not collected','At salon','At salon','At salon','At salon','Ready to go home','Home'][a.status];return `<div class="rw"><div style="flex:1" class="sm"><b>${esc(petOf(a).name)}</b> <span class="mut">· ${esc(cOf(a.cid).name)}</span><br>${a.status===5?'Drop-off after ready':'Pickup '+m2t(t2m(a.time)-30)} · ${B(st,a.status===5?'ok':'')}</div>${a.status===0&&!a.ts?`<button class="btn sm" data-drv="${a.id}">Driver on the way</button>`:a.status===5&&!a.ts?`<button class="btn sm" data-home="${a.id}">Leaving for home</button>`:''}</div>`}).join('')||'<div class="empty">No runs today.</div>'}</div>
+  <div class="panel" id="tPay"><div class="ph"><h3>Payments due</h3><button class="btn sm" data-s="payments">View all</button></div>${d.slice(0,4).map(a=>`<div class="rw"><div style="flex:1" class="sm"><b>${esc(cOf(a.cid).name)}</b> <span class="mut">· ${esc(petOf(a).name)}</span><br><span class="mut">${fmtD(fromKey(a.date))}</span> ${a.pay.status==='overdue'?B('Overdue','bad'):B('Due','warn')}</div><b class="nw">${money(a.price)}</b><button class="btn sm" data-payrem="${a.id}">Remind</button></div>`).join('')||'<div class="empty">Nothing due.</div>'}</div>
+  <div class="panel" id="tRem"><div class="ph"><h3>Scheduled reminders</h3><button class="btn sm" data-s="messages">View all</button></div>${msgs.filter(m=>m.state==='scheduled').slice(0,4).map(msgRow).join('')||'<div class="empty">None scheduled.</div>'}</div>
+  <div class="panel"><div class="ph"><h3>Waitlist</h3><span class="mut sm">${waitlist.filter(w=>!w.offered).length} waiting</span></div>${waitlist.map((w,i)=>`<div class="rw"><div style="flex:1" class="sm"><b>${esc(cOf(w.cid).name)}</b> <span class="mut">· ${esc(w.pet)}</span><br><span class="mut">${esc(w.g)} · ${esc(w.w)}</span></div>${w.offered?B('Offered','ok'):`<button class="btn sm" data-offer="${i}">Offer slot</button>`}</div>`).join('')}</div>
+ </div></div>`}
+function aCust(){const rows=clients.filter(c=>!cq||(c.name+c.phone+c.pets.map(p=>p.name).join(' ')).toLowerCase().includes(cq.toLowerCase())).map(c=>{const my=appts.filter(a=>a.cid===c.id);const last=my.filter(a=>a.date<TK||a.status===6).sort((a,b)=>a.date<b.date?1:-1)[0];const next=my.filter(a=>a.date>=TK&&a.status<6).sort((a,b)=>a.date>b.date?1:-1)[0];const bal=my.filter(a=>a.pay.status!=='paid'&&(a.date<TK||a.status>=5)).reduce((s,a)=>s+a.price,0);const spent=my.filter(a=>a.pay.status==='paid').reduce((s,a)=>s+a.price,0);
+ return `<tr><td><b>${esc(c.name)}</b><br><span class="mut sm">${esc(c.phone)}</span></td><td>${c.pets.map(p=>`<b>${esc(p.name)}</b> <span class="mut sm">${esc(BREEDS[p.breed].n)}</span><br><span class="sm mut">${esc(p.notes)}</span>`).join('<br>')}</td><td class="nw">${last?fmtD(fromKey(last.date)):'—'}</td><td class="nw">${next?fmtD(fromKey(next.date))+', '+next.time:`<button class="btn sm" data-rebook="${c.id}">Send rebook text</button>`}</td><td>${esc(c.pref)}${c.card?'<br>'+B('Card on file'):''}</td><td class="n">${money(spent)}</td><td class="n">${bal?B(money(bal),'bad'):'<span class="mut">$0</span>'}</td></tr>`}).join('');
+ $('#work').innerHTML=`<div class="panel" id="cTable"><div class="ph"><input id="cq" placeholder="Filter by owner, phone or dog" value="${esc(cq)}" aria-label="Filter customers" style="max-width:300px"><span class="mut sm">${clients.length} owners · ${allPets().length} dogs</span></div><div class="scroll"><table class="stack"><thead><tr><th>Owner</th><th>Dogs and style notes</th><th>Last visit</th><th>Next visit</th><th>Reminders</th><th class="n">Paid to date</th><th class="n">Balance</th></tr></thead><tbody>${rows||'<tr><td colspan="7" class="mut">No match.</td></tr>'}</tbody></table></div></div>`;
+ const q=$('#cq');q.oninput=()=>{cq=q.value;const p=q.selectionStart;aCust();const n=$('#cq');n.focus();n.setSelectionRange(p,p)}}
+function aPay(){const all=appts.filter(a=>a.date<=TK).sort((a,b)=>a.date<b.date?1:-1),paid=all.filter(a=>a.pay.status==='paid'),d=due(),od=d.filter(a=>a.pay.status==='overdue'),wk=dkey(prevBiz(TODAY,5));
+ let list=payF==='due'?d:payF==='overdue'?od:payF==='paid'?paid:all;if(pq)list=list.filter(a=>(cOf(a.cid).name+petOf(a).name).toLowerCase().includes(pq.toLowerCase()));
+ $('#work').innerHTML=`<div class="kpis"><div class="panel kpi"><span>Collected this week</span><b>${money(paid.filter(a=>a.date>wk).reduce((s,a)=>s+a.price,0))}</b></div><div class="panel kpi"><span>Collected, last 3 weeks</span><b>${money(paid.reduce((s,a)=>s+a.price,0))}</b></div><div class="panel kpi"><span>Due (${d.length})</span><b>${money(d.reduce((s,a)=>s+a.price,0))}</b></div><div class="panel kpi"><span>Overdue (${od.length})</span><b style="color:var(--bad)">${money(od.reduce((s,a)=>s+a.price,0))}</b></div></div>
+ <div class="panel"><div class="ph" style="border:0;padding-bottom:0"><div class="tabs2" style="margin:0;border:0">${[['due','Due'],['overdue','Overdue'],['paid','Paid'],['all','All payments']].map(([k,l])=>`<button data-pf="${k}" class="${payF===k?'on':''}">${l}</button>`).join('')}</div><button class="btn sm p" id="remAllPay">Send pay links to all unpaid</button></div>
+ <div class="ph" style="border-top:1px solid var(--ln)"><input id="pq" placeholder="Filter by owner or dog" value="${esc(pq)}" aria-label="Filter payments" style="max-width:300px"><span class="mut sm">Card on file is charged at pickup</span></div>
+ <div class="scroll" id="pTable"><table class="stack"><thead><tr><th>Date</th><th>Owner</th><th>Service</th><th>Status</th><th>Method</th><th class="n">Amount</th><th></th></tr></thead><tbody>${list.map(a=>`<tr><td class="nw">${fmtD(fromKey(a.date))}</td><td><b>${esc(cOf(a.cid).name)}</b><br><span class="mut sm">${esc(petOf(a).name)}</span></td><td>${SVC[a.svc]}${a.taxi?' + pickup':''}</td><td>${a.pay.status==='paid'?B('Paid','ok'):a.pay.status==='overdue'?B('Overdue','bad'):B('Due','warn')}${a.pay.sent?`<br><span class="mut sm">reminded ×${a.pay.sent}</span>`:''}</td><td>${a.pay.method||'—'}</td><td class="n"><b>${money(a.price)}</b></td><td class="n">${a.pay.status!=='paid'?`<button class="btn sm" data-payrem="${a.id}">Remind</button> <button class="btn sm" data-paid="${a.id}">Mark paid</button>`:'<span class="mut sm">Receipt sent</span>'}</td></tr>`).join('')||'<tr><td colspan="7" class="mut">Nothing here.</td></tr>'}</tbody></table></div></div>`;
+ const q=$('#pq');q.oninput=()=>{pq=q.value;const p=q.selectionStart;aPay();const n=$('#pq');n.focus();n.setSelectionRange(p,p)}}
+function aMsg(){const list=msgs.filter(m=>msgF==='all'||(msgF==='inbox'?m.from==='client':msgF==='scheduled'?m.state==='scheduled':m.kind==='Payment'));
+ $('#work').innerHTML=`<div class="panel" id="mList"><div class="ph" style="padding-bottom:0;border:0"><div class="tabs2" style="margin:0;border:0">${[['all','All'],['inbox','From owners'],['scheduled','Scheduled'],['payment','Payment']].map(([k,l])=>`<button data-mf="${k}" class="${msgF===k?'on':''}">${l}</button>`).join('')}</div><button class="btn sm" data-s="auto">Automations</button></div>
+ <div class="scroll" style="border-top:1px solid var(--ln)"><table class="stack"><thead><tr><th>When</th><th>Owner</th><th>Type</th><th>Message</th><th></th></tr></thead><tbody>${list.map(m=>`<tr><td class="nw">${esc(m.when)}</td><td><b>${esc(cOf(m.cid).name)}</b></td><td>${m.from==='client'?B('From owner','pri'):B(m.kind,m.state==='scheduled'?'warn':'')}</td><td>${esc(m.body)}</td><td class="n">${m.from==='client'&&!m.done?`<button class="btn sm" data-reply="${msgs.indexOf(m)}">Reply</button>`:m.state==='scheduled'?'<span class="mut sm">scheduled</span>':'<span class="mut sm">sent · '+m.ch.toLowerCase()+'</span>'}</td></tr>`).join('')}</tbody></table></div></div>`}
+function aRev(){const tot=GSTARS.reduce((a,b)=>a+b,0),mx=Math.max(...GSTARS);
+ $('#work').innerHTML=`<div class="kpis"><div class="panel kpi"><span>Google rating</span><b>4.4 <span class="mut sm">(${tot})</span></b></div><div class="panel kpi"><span>New reviews, last 12 months</span><b>1</b></div><div class="panel kpi"><span>Owner replies</span><b style="color:var(--bad)">0</b></div><div class="panel kpi"><span>Facebook</span><b>96% <span class="mut sm">recommend (38)</span></b></div></div>
+ <div class="split"><div class="panel" id="rvList"><div class="ph"><h3>Unanswered complaints</h3><button class="btn sm p" id="askRev">Request reviews from today's clients</button></div>${REVIEWS.map((r,i)=>`<div class="rw" style="display:block"><div class="sm">${'★'.repeat(r.s)}<span class="mut">${'★'.repeat(5-r.s)}</span> ${B(r.theme,'bad')}</div><div style="margin:4px 0">${r.sum}</div>${r.reply?`<div class="reply"><b>Draft reply</b><br>${esc(r.reply)}<br><span class="mut">Post from Google Business Profile once it's connected.</span></div>`:`<button class="btn sm" data-rv="${i}">Draft reply</button>`}</div>`).join('')}<div class="empty">Summarised from Google, not quoted.</div></div>
+ <div class="panel"><div class="ph"><h3>Star breakdown</h3><span class="mut sm">Google</span></div><div class="pb bars">${[5,4,3,2,1].map(s=>`<div><span>${s}★</span><i class="${s<=2?'lo':''}" style="width:${Math.max(2,GSTARS[s-1]/mx*100)}%"></i><span class="n">${GSTARS[s-1]}</span></div>`).join('')}<p class="mut sm" style="margin-top:12px">Barry is named in 17 positive reviews, kind staff in 18.</p></div></div></div>`}
+const AUTOS=[['Booking confirmation','Instant text with date, time, groomer, estimate and house rules.',1],['48-hour prep text','Flea and tick check; brush-out reminder for poodles and doodles.',1],['Morning-of reminder','6:30 am: drop-off time.',1],['Live status updates','Checked in, bath, drying, styling. Sent when staff update the schedule.',1],['Ready + report card','Before-and-after photos and notes on coat, skin and nails.',1],['Incident alert','If a nick or injury is logged, the owner is texted before pickup and the manager is flagged.',1],['Driver on the way','15 minutes before pickup, and when the van leaves for home.',1],['4:00 pm pickup nudge','For dogs still waiting before the 4:30 close.',1],['Pay link','After pickup when there is no card on file, then again in 3 days.',1],['Review request','Two hours after a clean report card.',1],['Rebook reminder',"Based on each dog's usual cut cycle, 4 to 8 weeks.",1],['Waitlist offer','When someone cancels, text the first match.',0]];
+function aAuto(){$('#work').innerHTML=`<div class="panel" id="autoList">${AUTOS.map((a,i)=>`<div class="rw"><button class="sw ${a[2]?'on':''}" data-auto="${i}" aria-label="${esc(a[0])}" aria-pressed="${!!a[2]}"></button><div><b>${esc(a[0])}</b><div class="mut sm">${esc(a[1])}</div></div></div>`).join('')}</div>`}
+
+/* report card */
+function openRC(a){const p=petOf(a),b=BREEDS[a.breed];
+ $('#mbox').innerHTML=`<div class="ph"><div><h3>Report card: ${esc(p.name)}</h3><div class="mut sm">${esc(cOf(a.cid).name)} · ${gName(a.groomer)}</div></div></div><div class="pb">
+ <div class="fld"><label class="l" for="rMat">Coat on arrival</label><select id="rMat"><option>None</option><option>Light tangles, brushed out</option><option>Matted, shaved evenly (agreed at booking)</option></select></div>
+ <div class="fld"><label class="l" for="rSkin">Skin</label><select id="rSkin"><option>Healthy</option><option>Some redness, owner should watch it</option><option>Hot spot found, suggest a vet</option></select></div>
+ <div class="fld"><label class="l" for="rIss">Nick, cut or injury</label><select id="rIss"><option value="">None</option><option>Small nick, cleaned and treated</option><option>Cut needing vet attention</option></select></div>
+ <div class="fld"><label class="l" for="rNote">Note for the owner</label><textarea id="rNote" rows="2">${esc(b.poodle?STYLES[a.style??2].n+' cut done as requested. ':'')}Calm on the table.</textarea></div>
+ <div class="fld"><label class="l">Photos</label><div class="mut sm" style="border:1px dashed var(--ln);border-radius:6px;padding:12px">Before and after photos from the salon tablet attach here.</div></div></div>
+ <div class="foot"><button class="btn" id="rX">Cancel</button><button class="btn p" id="rGo">Mark ready and send</button></div>`;
+ $('#modal').style.display='flex';$('#rGo').focus();
+ $('#rX').onclick=()=>{$('#modal').style.display='none'};
+ $('#rGo').onclick=()=>{const r={aid:a.id,mats:$('#rMat').value,skin:$('#rSkin').value,issue:$('#rIss').value,nails:'Trimmed and filed',note:$('#rNote').value};reports.push(r);a.status=5;
+  if(r.issue){log(a.cid,'Incident',`Please read before pickup: during ${p.name}'s groom: ${r.issue.toLowerCase()}. Barry will call you now. Details in your portal.`);toast('Owner told before pickup. Manager flagged.')}
+  log(a.cid,'Ready',`${p.name} is ready. Report card and photos are in your portal. Pick up by 4:30 pm.`);if(!r.issue)toast('Report card sent to owner');
+  $('#modal').style.display='none';rerender()}}
+function rerender(){const v=location.hash.slice(1)||'admin';R[VIEWS.includes(v)?v:'admin']()}
+function advance(id){const a=appts.find(x=>x.id===+id);if(!a||a.status>=6)return;if(a.status===4)return openRC(a);a.status++;const p=petOf(a);
+ if(a.status<=4)log(a.cid,'Status',`${p.name}: ${STAT[a.status].toLowerCase()}.`);
+ if(a.status===6){if(a.pay.status!=='paid'){if(cOf(a.cid).card){a.pay={status:'paid',method:'Card on file',on:TK};toast('Card on file charged. Receipt sent.')}else{a.pay.sent=(a.pay.sent||0)+1;log(a.cid,'Payment',`Thanks for visiting. Total ${money(a.price)}. Pay here: pay.chs.demo/${a.id}`);toast('Pay link texted')}}
+  const rp=reports.find(r=>r.aid===a.id);if(!rp||!rp.issue)log(a.cid,'Review','Thanks for coming in today. Would you leave a quick Google review?','scheduled','Today, in 2 hours');log(a.cid,'Rebook',`Time for ${p.name}'s next groom soon. Tap to book the usual slot.`,'scheduled','in 6 weeks')}
+ admin()}
+function payRem(id){const a=appts.find(x=>x.id===+id);a.pay.sent=(a.pay.sent||0)+1;log(a.cid,'Payment',`Reminder: ${money(a.price)} is due for ${petOf(a).name}'s visit on ${fmtD(fromKey(a.date))}. Pay here: pay.chs.demo/${a.id}`);toast('Pay link sent to '+cOf(a.cid).name);admin()}
+const RV_REPLY=["Thank you for telling us, and we're sorry the cut didn't match your photos. We now save your reference photo on your dog's profile and confirm the style at drop-off. Please call Barry so we can make it right.","We're truly sorry. You should have been told before pickup, and the call should never have gone that way. Every visit now ends with a written report card that notes any nick, sent before you arrive.","We're sorry your dog was uncomfortable. Shave length is now agreed in writing at booking, and the report card notes skin condition after every groom.","We're sorry about the mix-up. Bookings are now online with an instant confirmation text, so the date you pick is the date we have.","We're sorry it took hours to reach you. Any injury is now texted to the owner immediately, before pickup.","We're sorry you couldn't reach us. Owners can now text the salon and get live updates while their dog is here."];
+$('#v-admin').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.s){sub=d.s;admin()}else if(d.adv)advance(d.adv);else if(d.payrem)payRem(d.payrem);
+ else if(d.paid){const a=appts.find(x=>x.id===+d.paid);a.pay={status:'paid',method:'Marked paid',on:TK};toast('Marked paid. Receipt emailed.');admin()}
+ else if(d.pf){payF=d.pf;admin()}else if(d.mf){msgF=d.mf;admin()}
+ else if(d.offer){const w=waitlist[+d.offer];w.offered=true;log(w.cid,'Waitlist',`A spot opened for ${w.pet}. Reply YES within 30 minutes to take it.`);toast('Slot offered by text');admin()}
+ else if(d.drv){const a=appts.find(x=>x.id===+d.drv);a.ts='Driver on the way';log(a.cid,'Pickup',`Our driver is about 15 minutes away to collect ${petOf(a).name}.`);toast('Owner texted: driver on the way');admin()}
+ else if(d.home){const a=appts.find(x=>x.id===+d.home);a.ts='On the way home';log(a.cid,'Drop-off',`${petOf(a).name} is on the way home. The report card is in your portal.`);toast('Owner texted: on the way home');admin()}
+ else if(d.auto){AUTOS[+d.auto][2]^=1;admin()}
+ else if(d.rebook){const c=cOf(+d.rebook);log(c.id,'Rebook',`Hi ${c.name.split(' ')[0]}, ${c.pets[0].name} is due for a groom. Book online in a minute.`);toast('Rebook text sent');admin()}
+ else if(d.reply){const m=msgs[+d.reply];m.done=true;log(m.cid,'Reply',"Got it, thanks. We've noted it on your dog's profile.");toast('Reply sent');admin()}
+ else if(d.rv){REVIEWS[+d.rv].reply=RV_REPLY[+d.rv];admin()}
+ else if(t.id==='askRev'){const r=appts.filter(a=>a.date===TK&&a.status>=5);r.forEach(a=>log(a.cid,'Review','Thanks for visiting today. A quick Google review helps a small salon a lot.'));toast(r.length+' review requests sent')}
+ else if(t.id==='remAllPay'){due().forEach(a=>{a.pay.sent=(a.pay.sent||0)+1;log(a.cid,'Payment',`Reminder: ${money(a.price)} is due. Pay here: pay.chs.demo/${a.id}`)});toast('Pay links sent');admin()}});
+
+/* ============ SITE ============ */
+function site(){}
+function prices(){const s=$('#pfBreed');if(!s.options.length){s.innerHTML=BREEDS.map((b,i)=>`<option value="${i}">${esc(b.n)}</option>`).join('');s.onchange=pf}pf()}
+function pf(){const b=BREEDS[+$('#pfBreed').value];
+ $('#pfRows').innerHTML=SVC.map((n,i)=>b.sh&&i>0?'':`<tr><td>${n}</td><td class="mut sm">${Math.round(dur(b,i)/60)}+ hours</td><td class="n"><b>${b.poodle&&i===2?'from $110':money(b.p[i])}</b></td></tr>`).join('')+(b.poodle?STYLES.map(s=>`<tr><td>${s.n} cut</td><td class="mut sm">${s.d}</td><td class="n"><b>${money(s.p)}</b></td></tr>`).join(''):'')+`<tr><td>Pickup and drop-off</td><td class="mut sm">round trip, within 5 miles</td><td class="n"><b>${money(TAXI)}</b></td></tr>`;
+ $('#pfNote').textContent=b.curly?'Curly coat: please arrive brushed out. Matted coats are shaved short and evenly.':b.sh?'Bath includes ear cleaning and a nail trim.':'Full grooms include ears, nails, bath, trim and styling.'}
+
+/* ============ BOOKING ============ */
+const bk={taxi:false,addr:'',step:1,breed:0,pet:'',svc:2,style:2,len:1,addons:[],groomer:'any',date:null,time:null,flea:false,brushed:false,mat:false,photo:'',notes:'',name:'',phone:'',done:null};
+const NAMES=['Dog','Service','Date and time','Style and prep','Your details'];
+function slotsFor(k,g){const o={};SLOTS.forEach(t=>{const gs=g==='any'?GROOMERS:GROOMERS.filter(x=>x.id===g);o[t]=gs.some(x=>{const l=appts.filter(a=>a.date===k&&a.groomer===x.id);return l.length<x.cap&&!l.some(a=>a.time===t)})});return o}
+const opt=(on,data,title,sub,price,cb,dis)=>`<button class="opt ${cb?'cb':''} ${on?'on':''}" ${data} ${dis?'disabled':''}><span class="rd"></span><span class="tx">${title}${sub?`<span>${sub}</span>`:''}</span>${price?`<span class="pr">${price}</span>`:''}</button>`;
+function book(){prices();if(bk.done)return bookDone();const b=BREEDS[bk.breed];
+ let h=`<div class="stepper">${NAMES.map((n,i)=>`<span class="${i+1===bk.step?'on':i+1<bk.step?'dn':''}"><i>${i+1<bk.step?'✓':i+1}</i>${n}</span>`).join('')}</div><div class="pb">`;
+ if(bk.step===1)h+=`<div class="two"><div><label class="l" for="bPet">Dog's name</label><input id="bPet" value="${esc(bk.pet)}" placeholder="e.g. Biscuit"></div><div><label class="l" for="bBreed">Breed or coat</label><select id="bBreed">${BREEDS.map((x,i)=>`<option value="${i}" ${i===bk.breed?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div></div><p class="mut sm" style="margin-top:10px">Returning client? Sign in to the client portal and your dog's details fill in.</p>`;
+ if(bk.step===2){h+=`<div class="q">Service</div><div class="list">${SVC.map((n,i)=>opt(bk.svc===i,`data-svc="${i}"`,n,`${Math.round(dur(b,i)/60)}+ hours`,b.poodle&&i===2?'by style':money(b.p[i]),0,b.sh&&i>0)).join('')}</div>`;
+  if(b.poodle&&bk.svc===2)h+=`<div class="q">Poodle style</div><div class="list">${STYLES.map((s,i)=>opt(bk.style===i,`data-sty="${i}"`,s.n,s.d,money(s.p))).join('')}</div>`;
+  h+=`<div class="q">Extras</div><div class="list">${ADDONS.map(a=>opt(bk.addons.includes(a.id),`data-add="${a.id}"`,a.n,'','+'+money(a.p(b)),1)).join('')}</div><div class="q">Groomer</div><div class="list">${opt(bk.groomer==='any',`data-gr="any"`,'First available','Most openings','')}${GROOMERS.map(g=>opt(bk.groomer===g.id,`data-gr="${g.id}"`,g.n,g.role,g.fee?'+$'+g.fee:'')).join('')}</div>`}
+ if(bk.step===3){const ds=nextBiz(TODAY,10);if(!bk.date)bk.date=dkey(ds[1]);const sl=slotsFor(bk.date,bk.groomer),open=Object.values(sl).filter(Boolean).length;
+  h+=`<div class="q" style="margin-top:0">Date</div><div class="days" id="bkDays">${ds.map(d=>{const k=dkey(d),n=Object.values(slotsFor(k,bk.groomer)).filter(Boolean).length;return `<button class="day ${bk.date===k?'on':''}" data-day="${k}"><b>${fmtD(d).split(',')[0]}</b>${fmtD(d).split(', ')[1]}<br><span>${n?n+' open':'Full'}</span></button>`}).join('')}</div>
+  <div class="q">Drop-off time</div>${open?`<div class="slots" style="margin-top:0">${SLOTS.map(t=>`<button class="slot ${bk.time===t?'on':''}" data-time="${t}" ${sl[t]?'':'disabled'}>${t}</button>`).join('')}</div>`:`<p class="sm">This day is full. <button class="btn sm" id="joinWait">Join the waitlist</button></p>`}
+  <div class="q">Getting here</div><div class="list" id="bkTaxi">${opt(!bk.taxi,'data-taxi="0"',"I'll drop off and pick up",'Pick up by 4:30 pm','')}${opt(bk.taxi,'data-taxi="1"','Pickup and drop-off','We collect about 30 minutes before the time above, within 5 miles','+'+money(TAXI))}</div>${bk.taxi?`<div style="margin-top:10px"><label class="l" for="bAddr">Pickup address and any gate code</label><input id="bAddr" value="${esc(bk.addr)}" placeholder="Street, Atlanta GA"></div>`:''}`}
+ if(bk.step===4)h+=`<div class="q" style="margin-top:0">Reference photo <span class="mut sm">(recommended)</span></div><input type="file" id="bPhoto" accept="image/*"><div class="mut sm" id="phName" style="margin-top:4px">${bk.photo?'Attached: '+esc(bk.photo):'A past cut you liked, or any photo of the look.'}</div>
+  <div class="q">Length</div><div class="list">${LENGTHS.map((l,i)=>opt(bk.len===i,`data-len="${i}"`,l,'','')).join('')}</div>
+  <div class="q">Notes for the groomer</div><textarea id="bNotes" rows="2" placeholder="Ears, face, sensitive spots">${esc(bk.notes)}</textarea>
+  <div class="q">Before the visit</div><label class="chk"><input type="checkbox" id="cFlea" ${bk.flea?'checked':''}><span>${esc(bk.pet||'My dog')} is on a flea and tick preventative.<br><span class="mut sm">If pests are found, a flea bath is added (+${money(b.sz==='S'?10:15)}).</span></span></label>
+  ${b.curly?`<label class="chk"><input type="radio" name="coat" id="cBr" ${bk.brushed?'checked':''}><span>The coat will be brushed out.</span></label><label class="chk" style="border:0"><input type="radio" name="coat" id="cMat" ${bk.mat?'checked':''}><span>It may be matted. Shave short and evenly at the normal price.</span></label>`:''}`;
+ if(bk.step===5)h+=`<div class="two"><div><label class="l" for="bName">Your name</label><input id="bName" value="${esc(bk.name)}"></div><div><label class="l" for="bPhone">Mobile number</label><input id="bPhone" inputmode="tel" value="${esc(bk.phone)}" placeholder="(404) 555-0123"></div></div>
+  <p class="mut sm" style="margin:12px 0 0">You'll get a confirmation now, a prep text 48 hours before, a morning reminder, status updates and a report card when ${esc(bk.pet||'your dog')} is ready.</p>
+  <label class="chk" style="border:0"><input type="checkbox" id="cCard" checked><span>Save a card for checkout<br><span class="mut sm">Charged after pickup. Demo only: no card is collected.</span></span></label>`;
+ h+=`<div class="err" id="bErr"></div></div><div class="foot">${bk.step>1?'<button class="btn" id="bBack">Back</button>':'<span></span>'}<button class="btn p" id="bNext">${bk.step===5?'Confirm booking':'Continue'}</button></div>`;
+ $('#bkMain').innerHTML=h;bkSum();
+ const on=(id,ev,f)=>{const e=$(id);if(e)e[ev]=f};
+ on('#bPet','oninput',e=>{bk.pet=e.target.value;bkSum()});on('#bBreed','onchange',e=>{bk.breed=+e.target.value;if(BREEDS[bk.breed].sh)bk.svc=0;bkSum()});
+ on('#cFlea','onchange',e=>bk.flea=e.target.checked);on('#cBr','onchange',()=>{bk.brushed=true;bk.mat=false});on('#cMat','onchange',()=>{bk.mat=true;bk.brushed=false});
+ on('#bPhoto','onchange',e=>{bk.photo=e.target.files[0]?.name||'';$('#phName').textContent=bk.photo?'Attached: '+bk.photo:''});on('#bNotes','oninput',e=>bk.notes=e.target.value);
+ on('#bAddr','oninput',e=>bk.addr=e.target.value);on('#bName','oninput',e=>bk.name=e.target.value);on('#bPhone','oninput',e=>bk.phone=e.target.value)}
+function bkSum(){const b=BREEDS[bk.breed],p=priceOf({breed:bk.breed,svc:bk.svc,style:bk.style,addons:bk.addons,groomer:bk.groomer,taxi:bk.taxi}),d=dur(b,bk.svc);
+ $('#bkSum').innerHTML=`<div class="ph"><h3>Summary</h3></div><div class="row"><span class="mut">Dog</span><b>${esc(bk.pet||'—')}</b></div><div class="row"><span class="mut">Service</span><span>${b.poodle&&bk.svc===2?STYLES[bk.style].n+' cut':SVC[bk.svc]}</span></div>${bk.addons.map(id=>{const x=ADDONS.find(y=>y.id===id);return `<div class="row"><span class="mut">${x.n}</span><span>+${money(x.p(b))}</span></div>`}).join('')}${bk.groomer==='barry'?'<div class="row"><span class="mut">Barry</span><span>+$50</span></div>':''}${bk.taxi?`<div class="row"><span class="mut">Pickup and drop-off</span><span>+${money(TAXI)}</span></div>`:''}<div class="row"><span class="mut">Date</span><span>${bk.date?fmtD(fromKey(bk.date)):'—'}${bk.time?', '+bk.time:''}</span></div>${bk.time?`<div class="row"><span class="mut">Ready around</span><span>${m2t(t2m(bk.time)+d)}</span></div>`:''}<div class="row tot"><span>Estimate</span><span>${money(p)}</span></div><div class="mut sm" style="padding:0 14px 12px">Confirmed at drop-off. Pick up by 4:30 pm.</div>`}
+function bkNext(){const err=m=>{$('#bErr').textContent=m};const b=BREEDS[bk.breed];
+ if(bk.step===1&&!bk.pet.trim())return err("Add your dog's name.");
+ if(bk.step===3&&!bk.time)return err('Pick a drop-off time.');if(bk.step===3&&bk.taxi&&bk.addr.trim().length<6)return err('Add the pickup address.');
+ if(bk.step===4){if(!bk.flea)return err('Please confirm flea and tick prevention.');if(b.curly&&!bk.brushed&&!bk.mat)return err('Tell us about the coat.')}
+ if(bk.step===5){if(!bk.name.trim()||bk.phone.replace(/\D/g,'').length<10)return err('Add your name and a 10-digit mobile number.');return confirmBk()}
+ bk.step++;book();$('#bkWrap').scrollIntoView({block:'start'})}
+function confirmBk(){const c={id:cid++,name:bk.name.trim(),phone:bk.phone,email:'—',pets:[{id:pid++,name:bk.pet.trim(),breed:bk.breed,notes:bk.notes||LENGTHS[bk.len]}],pref:'Text',card:$('#cCard').checked};clients.unshift(c);
+ const g=bk.groomer==='any'?GROOMERS.find(x=>{const l=appts.filter(a=>a.date===bk.date&&a.groomer===x.id);return l.length<x.cap&&!l.some(a=>a.time===bk.time)}).id:bk.groomer;
+ const a={id:aid++,cid:c.id,pid:c.pets[0].id,date:bk.date,time:bk.time,groomer:g,breed:bk.breed,svc:bk.svc,style:BREEDS[bk.breed].poodle&&bk.svc===2?bk.style:null,len:bk.len,addons:[...bk.addons],status:0,flea:bk.flea,brushed:!bk.mat,photo:!!bk.photo,taxi:bk.taxi,addr:bk.addr,pay:{status:'pending',method:null}};a.price=priceOf(a)??0;appts.push(a);
+ const p=c.pets[0].name;log(c.id,'Confirmation',`You're booked: ${p}, ${fmtD(fromKey(a.date))} at ${a.time} with ${gName(g)}. Estimate ${money(a.price)}.`);
+ log(c.id,'Prep',`${p}'s groom is in 2 days. Please check flea and tick prevention${BREEDS[a.breed].curly?' and brush out the coat':''}.`,'scheduled','2 days before');
+ log(c.id,'Reminder',a.taxi?`Today: our driver collects ${p} around ${m2t(t2m(a.time)-30)}. We'll text when we're 15 minutes away.`:`Today: ${p} at ${a.time}.`,'scheduled','6:30 am on the day');bk.done=a;book();toast('Booked. Confirmation text sent.')}
+function bookDone(){const a=bk.done,c=cOf(a.cid),p=petOf(a);
+ $('#bkMain').innerHTML=`<div class="ph"><h3>Booking confirmed</h3>${B('Confirmed','ok')}</div><div class="pb"><p><b>${esc(p.name)}</b>, ${fmtD(fromKey(a.date))} at ${a.time} with ${gName(a.groomer)}. Confirmation sent to ${esc(c.phone)}.</p></div><table><thead><tr><th>Message</th><th>When</th></tr></thead><tbody>${msgs.filter(m=>m.cid===c.id).map(m=>`<tr><td>${esc(m.body)}</td><td class="nw mut">${m.state==='sent'?'Sent':esc(m.when)}</td></tr>`).join('')}</tbody></table><div class="foot"><button class="btn" id="bAgain">Book another dog</button><a class="btn p" href="#admin" id="seeAdmin">Open in salon admin</a></div>`;
+ $('#bkSum').innerHTML=`<div class="ph"><h3>On the salon side</h3></div><div class="pb sm">The booking, photo, length and coat answer appear on the groomer's schedule. The balance is collected after pickup.</div>`;
+ $('#bAgain').onclick=()=>{Object.assign(bk,{step:1,pet:'',addons:[],date:null,time:null,flea:false,brushed:false,mat:false,photo:'',notes:'',taxi:false,addr:'',done:null});book()};
+ $('#seeAdmin').onclick=()=>{sub=a.date===TK?'today':'customers'}}
+$('#bkMain').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.svc){bk.svc=+d.svc;book()}else if(d.sty){bk.style=+d.sty;book()}else if(d.len){bk.len=+d.len;book()}else if(d.add){bk.addons=bk.addons.includes(d.add)?bk.addons.filter(x=>x!==d.add):[...bk.addons,d.add];book()}
+ else if(d.gr){bk.groomer=d.gr;bk.time=null;book()}else if(d.day){bk.date=d.day;bk.time=null;book()}else if(d.time){bk.time=d.time;book()}else if(d.taxi){bk.taxi=d.taxi==='1';book()}
+ else if(t.id==='bNext')bkNext();else if(t.id==='bBack'){bk.step--;book()}
+ else if(t.id==='joinWait'){waitlist.unshift({cid:jordan.id,pet:bk.pet||'New dog',g:bk.groomer==='any'?'Any groomer':gName(bk.groomer),w:fmtD(fromKey(bk.date)),offered:false});toast("Added to the waitlist")}});
+
+/* ============ PORTAL ============ */
+function portal(){const a=jA,b=BREEDS[a.breed],p=jordan.pets[0],rp=reports.filter(r=>r.aid===a.id).pop(),last=reports.find(r=>r.aid===jo.id),r=rp||last;
+ const unpaid=appts.filter(x=>x.cid===jordan.id&&x.pay.status!=='paid'&&(x.date<TK||x.status>=5));const nd=nextBiz(addDays(TODAY,42),1)[0];
+ const chat=msgs.filter(m=>m.cid===jordan.id).slice(0,6).reverse();
+ $('#ptWrap').innerHTML=`<div class="stackp">
+  <div class="panel" id="ptLive"><div class="ph"><div><h3>Today: ${esc(p.name)}</h3><div class="mut sm">${STYLES[a.style].n} cut + full spa · ${gName(a.groomer)} · drop-off ${a.time}</div></div>${B(STAT[a.status],STC[a.status])}</div><div class="pb">
+   <div class="track">${STAT.slice(1,7).map((s,i)=>{const n=i+1;const cls=a.status>n||(a.status>=5&&n<=5)?'dn':a.status===n?'cur':'';return `<div class="${cls}"><i>${cls==='dn'?'<svg><use href="#i-check"/></svg>':''}</i>${s}</div>`}).join('')}</div>
+   <p class="sm" style="margin:0">${a.status>=5?'<b>Ready for pickup.</b> Pick up by 4:30 pm.':`Estimated ready around <b>${m2t(t2m(a.time)+dur(b,a.svc))}</b>. We'll text you.`}</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm" id="ptLate">I'm running late</button>${a.status<5?'<button class="btn sm" id="ptSim">Demo: groomer finishes</button>':''}</div></div></div>
+  <div class="panel" id="ptRC"><div class="ph"><h3>${rp?"Today's report card":'Last report card'}</h3><span class="mut sm">${rp?'just now':fmtD(fromKey(jo.date))}</span></div><div class="ph2"><div>Before photo</div><div>After photo</div></div><table style="margin-top:10px"><tbody><tr><td class="mut">Coat on arrival</td><td>${esc(r.mats)}</td></tr><tr><td class="mut">Skin</td><td>${esc(r.skin)}</td></tr><tr><td class="mut">Nails</td><td>${esc(r.nails)}</td></tr><tr><td class="mut">Nicks or injuries</td><td>${r.issue?B(esc(r.issue),'bad'):'None'}</td></tr><tr><td class="mut">Groomer's note</td><td>${esc(r.note)}</td></tr></tbody></table></div>
+  <div class="panel" id="ptRebook"><div class="ph"><h3>Next groom</h3></div><div class="pb"><p>A Lamb cut usually holds about 6 weeks. Suggested: <b>${fmtD(nd)}, 8:00 with Barry</b>, same notes and photo.</p><button class="btn p" id="ptBook">Book this time</button></div></div>
+ </div><div class="stackp">
+  <div class="panel" id="ptChat"><div class="ph"><h3>Messages</h3><span class="mut sm">texts with the salon</span></div><div class="chat">${chat.map(m=>`<p class="${m.from==='client'?'me':'them'}">${esc(m.body)}</p>`).join('')}</div><div style="display:flex;gap:6px;padding:0 14px 14px"><input id="ptMsg" placeholder="Message the salon" aria-label="Message the salon"><button class="btn p" id="ptSend">Send</button></div></div>
+  <div class="panel"><div class="ph"><h3>Payments</h3></div>${unpaid.length?unpaid.map(x=>`<div class="rw sm"><div style="flex:1">${fmtD(fromKey(x.date))} · ${esc(petOf(x).name)}<br><span class="mut">Card on file charged at pickup</span></div><b>${money(x.price)}</b></div>`).join(''):'<div class="empty">All paid.</div>'}</div>
+  <div class="panel"><div class="ph"><h3>My dogs</h3></div>${jordan.pets.map(x=>`<div class="rw sm"><div><b>${esc(x.name)}</b> <span class="mut">${esc(BREEDS[x.breed].n)}</span><br>${esc(x.notes)}</div></div>`).join('')}</div>
+ </div>`;
+ $('#ptLate').onclick=()=>{log(jordan.id,'Inbox','Running about 20 minutes late for pickup.','sent',null,'client');toast('Salon notified');portal()};
+ const sim=$('#ptSim');if(sim)sim.onclick=()=>{jA.status=4;openRC(jA)};
+ $('#ptSend').onclick=()=>{const v=$('#ptMsg').value.trim();if(!v)return;log(jordan.id,'Inbox',v,'sent',null,'client');toast('Sent to the salon inbox');portal()};
+ $('#ptBook').onclick=()=>{Object.assign(bk,{step:3,pet:'Juniper',breed:0,svc:2,style:2,len:1,groomer:'barry',date:dkey(nextBiz(TODAY,10)[9]),time:null,done:null,name:jordan.name,phone:jordan.phone,flea:true,brushed:true,photo:'last-cut.jpg',taxi:false});location.hash='book'}}
+
+/* ============ RESEARCH ============ */
+function research(){$('#rsWrap').innerHTML=`<h1>Research: website and reviews</h1><p class="lede">Read December 2026: all 114 Google reviews, Facebook (96% recommend, 38 reviews; one visible without login), Yelp, Nextdoor, the salon's menu and its Wix site. Reviews are summarised, not quoted.</p>
+ <div class="kpis"><div class="panel kpi"><span>Google rating</span><b>4.4</b></div><div class="panel kpi"><span>5-star / 1-star</span><b>93 / 12</b></div><div class="panel kpi"><span>Reviews in last 12 months</span><b>1</b></div><div class="panel kpi"><span>Owner replies</span><b>0</b></div></div>
+ <div class="panel" id="painT"><div class="scroll"><table class="stack"><thead><tr><th>Finding</th><th>Evidence</th><th>What the demo does</th><th></th></tr></thead><tbody>${PAINS.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td class="sm">${esc(p[1])}</td><td class="sm">${esc(p[2])}</td><td class="n"><a class="btn sm" href="#${p[3]}">Open</a></td></tr>`).join('')}</tbody></table></div></div>`}
+
+const R={admin,site,book,portal,research};
+
+/* ============ TOUR ============ */
+const tour={on:false,i:0};
+const T=[
+ {v:'admin',pre:()=>{sub='today';admin()},sel:'#kpi',k:'Salon admin',h:'The day at a glance',why:'Today this lives in a paper book and on the phone.',b:'Dogs booked, dogs in the salon, ready for pickup, expected takings and payments due.'},
+ {v:'admin',pre:()=>{sub='today';admin()},sel:'#tList',k:'Salon admin',h:'Schedule with prep checks',why:'4 Google reviews say the cut did not match what the owner asked for.',b:'Each dog shows the style photo, length, flea check, coat answer and pickup. The action button moves the dog along and texts the owner.'},
+ {v:'admin',pre:()=>{sub='today';admin();openRC(appts.find(a=>a.date===TK&&a.status===4)||jA)},sel:'#mbox',k:'Salon admin',h:'Report card before pickup',why:'Two reviews: the dog was cut and the owner was not told.',b:'Coat, skin, nails and an injury field, with photos. Any incident texts the owner before they arrive and flags Barry.'},
+ {v:'admin',pre:()=>{$('#modal').style.display='none';sub='today';admin()},sel:'#tIn',k:'Salon admin',h:'Inbox instead of a ringing phone',why:'"They don\'t answer the phone." (Google review)',b:'Owners text; staff reply when their hands are free.'},
+ {v:'admin',pre:()=>{sub='today';admin()},sel:'#tTaxi',k:'Salon admin',h:'Pickup and drop-off runs',why:'Grooms take 4–6 hours and pickup closes at 4:30.',b:'Runs for today with one-tap "driver on the way" and "leaving for home" texts.'},
+ {v:'admin',pre:()=>{sub='customers';admin()},sel:'#cTable',k:'Salon admin',h:'Customers and style notes',why:'Regulars expect the same cut every time.',b:'Every owner and dog with notes, last and next visit, card on file and balance.'},
+ {v:'admin',pre:()=>{sub='payments';payF='due';admin()},sel:'#pTable',k:'Salon admin',h:'Payments due',why:'Payment is taken at the counter only; unpaid visits get chased by hand.',b:'Due, overdue, paid and all payments. Remind sends a pay link; Mark paid sends a receipt.'},
+ {v:'admin',pre:()=>{sub='reviews';admin()},sel:'#rvList',k:'Salon admin',h:'Reviews',why:'1 review in 12 months, 0 owner replies.',b:'Draft replies to complaints and request reviews after clean report cards.'},
+ {v:'site',sel:'#s-mock',k:'Website add-ons',h:'Their site stays',why:'The Wix site ends at a phone number: no booking, hours or prices.',b:'Numbered markers show what gets added: a Book online button, hours and prices, the Google rating and pickup.'},
+ {v:'site',sel:'#s-add',k:'Website add-ons',h:'Each addition, traced to a review',why:'Every complaint is a surprise or a missed message.',b:'The table lists what each add-on does and which review it answers.'},
+ {v:'book',pre:()=>{Object.assign(bk,{step:3,pet:'Biscuit',breed:1,done:null,time:null,date:null,taxi:false});book()},sel:'#bkMain',k:'Booking page',h:'Live slots and pickup option',why:'Two reviews describe appointments written down for the wrong day.',b:'Real availability per groomer, instant confirmation, a waitlist for full days, and pickup and drop-off.'},
+ {v:'book',pre:()=>{bk.step=4;book()},sel:'#bkMain',k:'Booking page',h:'Style photo and prep',why:'Cuts that did not match the request.',b:'Reference photo, length, notes, flea check and coat answer, before the dog arrives.'},
+ {v:'portal',sel:'#ptLive',k:'Client portal',h:'Status without phone calls',why:'Owners wait 4–6 hours and cannot get through.',b:'Same status the staff update in the admin. "Demo: groomer finishes" shows the report card step.'},
+ {v:'portal',sel:'#ptRC',k:'Client portal',h:'Report card with photos',why:'Injuries the owner was not told about.',b:'Coat, skin, nails and any nick, in writing, before pickup.'},
+ {v:'research',sel:'#painT',k:'Research',h:'Findings behind every feature',why:'Use this table in the pitch.',b:'Each finding, the evidence and what the demo does about it.'}];
+function step(){const s=T[tour.i];tour.on=true;if(location.hash!=='#'+s.v)history.replaceState(null,'','#'+s.v);$('#modal').style.display='none';go(s.v);s.pre&&s.pre();
+ const el=document.querySelector(s.sel);if(el&&s.sel!=='#mbox')el.scrollIntoView({block:'center'});
+ $('#pop').innerHTML=`<div class="pbd"><div class="k">Step ${tour.i+1} of ${T.length} · ${s.k}</div><h3>${s.h}</h3><div class="sm">${s.b}</div><div class="why"><b>Why:</b> ${esc(s.why)}</div></div><div class="foot"><button class="btn sm" id="tX">End tour</button><span style="display:flex;gap:6px">${tour.i?'<button class="btn sm" id="tP">Back</button>':''}<button class="btn sm p" id="tN">${tour.i===T.length-1?'Finish':'Next'}</button></span></div>`;
+ $('#pop').style.display='block';$('#hole').style.display='block';place();
+ $('#tX').onclick=end;$('#tN').onclick=()=>{if(tour.i<T.length-1){tour.i++;step()}else end()};const pb=$('#tP');if(pb)pb.onclick=()=>{tour.i--;step()}}
+function place(){if(!tour.on)return;const el=document.querySelector(T[tour.i].sel);if(!el)return;const r=el.getBoundingClientRect(),h=$('#hole');const top=Math.max(r.top-4,4),bot=Math.min(r.bottom+4,innerHeight-4);Object.assign(h.style,{top:top+'px',left:r.left-4+'px',width:r.width+8+'px',height:Math.max(36,bot-top)+'px'})}
+function end(){tour.on=false;$('#pop').style.display='none';$('#hole').style.display='none';$('#modal').style.display='none';sub='today';if((location.hash||'#admin')==='#admin')admin()}
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal').style.display='none';if(tour.on)end()}if(!tour.on)return;if(e.key==='ArrowRight'&&tour.i<T.length-1){tour.i++;step()}if(e.key==='ArrowLeft'&&tour.i>0){tour.i--;step()}});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!tour.on)e.target.style.display='none'});
+$('#tourBtn').onclick=()=>{tour.i=0;step()};
+go(location.hash.slice(1)||'admin');
+
+}
+</script>
+</body>
+</html>
