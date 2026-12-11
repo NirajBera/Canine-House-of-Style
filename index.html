@@ -71,8 +71,8 @@ tr:last-child td{border-bottom:0}
 @media(max-width:900px){.demo nav{order:3;flex-basis:100%;margin:0}}
 @media(max-width:600px){.demo{position:static}}
 </style>
-<div class="demo"><div class="in"><a class="lg" href="#admin"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Canine House of Style</b><small>Salon suite</small></span></a>
- <nav id="tabs"><a href="#admin" data-v="admin">Salon admin</a><a href="#site" data-v="site">Website add-ons</a><a href="#book" data-v="book">Booking page</a><a href="#portal" data-v="portal">Client portal</a><a href="#research" data-v="research">Review research</a></nav>
+<div class="demo"><div class="in"><a class="lg" href="#site"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>Canine House of Style</b><small>Salon suite</small></span></a>
+ <nav id="tabs"><a href="#site" data-v="site">Website</a><a href="#book" data-v="book">Booking page</a><a href="#portal" data-v="portal">Client portal</a><a href="#admin" data-v="admin">Salon admin</a><a href="#research" data-v="research">Review research</a></nav>
  <button class="btn p sm" id="tourBtn">Guided tour</button></div></div>
 
 <!-- ADMIN -->
@@ -105,41 +105,189 @@ tr:last-child td{border-bottom:0}
 </style>
 <section class="view" id="v-admin"><div class="app"><aside class="side" id="side"></aside><main><div class="top" id="top"></div><div class="work" id="work"></div></main></div></section>
 
-<!-- WEBSITE ADD-ONS -->
+<!-- WEBSITE -->
 <style>
-.page{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
-.page>h1{margin-bottom:4px}.lede{color:var(--mut);max-width:60em;margin-bottom:18px}
-.browser{border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh2);overflow:hidden;background:#fff;color:#161312}
-.bchrome{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#efefef;font-size:12px;color:#666;border-bottom:1px solid #ddd}.bchrome i{width:9px;height:9px;border-radius:50%;background:#ccc}.bchrome span{margin-left:8px;background:#fff;border-radius:4px;padding:2px 10px;flex:1;max-width:320px}
-.mnav{background:#161312;display:flex;justify-content:center;align-items:center;gap:clamp(12px,3vw,36px);padding:12px;color:#fff;flex-wrap:wrap;font-size:15px}
-.mnav .lav{background:#d8c4e0;color:#161312;border:1px solid #161312;border-radius:999px;padding:5px 14px;font-size:14px;text-decoration:none}
-.mbody{padding:26px 16px 22px;text-align:center}
-.plaque{width:150px;height:150px;margin:0 auto 14px;border:3px solid #161312;padding:8px;background:#fff}
-.plaque div{height:100%;background:linear-gradient(160deg,#fccadd 55%,#d8c4e0 55%);display:grid;place-items:center;font-family:Georgia,serif;font-size:14px;line-height:1.2}
-.mbody h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:34px;margin:6px 0}
-.mbody p{color:#504e4d}
-.mstrip{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;margin-top:16px;padding:10px;border-top:1px solid #eee;font-size:13px}
-.mstrip .it{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.mstrip .it .pin{margin:0}@media(max-width:600px){.mstrip{flex-direction:column;align-items:center}}
-.pin{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#6b3d7a;color:#fff;font-size:11px;font-weight:700;margin:0 4px;vertical-align:middle;font-family:system-ui,sans-serif}
-.addg{display:grid;gap:12px}.addg4{grid-template-columns:repeat(4,minmax(0,1fr))}.addg3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.addg4{grid-template-columns:repeat(2,minmax(0,1fr))}.addg3{grid-template-columns:1fr}}@media(max-width:560px){.addg4{grid-template-columns:1fr}}.addc{background:var(--panel);border:1px solid var(--ln);border-radius:14px;box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;position:relative}.addc .pin{position:absolute;top:12px;right:12px;margin:0}.addc h3{padding-right:26px;margin-bottom:6px}.addc p{color:var(--mut);font-size:13px;flex:1}.addc .ans{border-top:1px solid var(--ln);padding-top:9px;font-size:13px}.addc .ans span{display:block;font-size:11px;font-weight:600;text-transform:none;margin-bottom:1px}
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
-ol.st{margin:0;padding:0 0 0 18px}ol.st li{padding:6px 0}
-@media(max-width:800px){.g2{grid-template-columns:1fr}}
+#v-site{background:light-dark(#ffffff,#121112);--warm:light-dark(#f7f2f8,#1c181d);--ink2:light-dark(#161312,#f3eef4);--lav:#d8c4e0;--pink:#fccadd}
+.ws{max-width:1140px;margin:0 auto;padding:0 24px}
+.annc{font-size:13px;text-align:center;padding:9px 16px;background:#161312;color:#e9e1ec}
+.annc b{color:#fff}.annc a{color:var(--lav);font-weight:600;margin-left:6px}
+.wnav{position:sticky;top:58px;z-index:30;background:light-dark(#fffffff2,#121112f2);border-bottom:1px solid var(--ln)}
+.wnav .ws{display:flex;align-items:center;gap:20px;height:64px}
+.lg3{display:flex;align-items:center;gap:10px;white-space:nowrap}.lg3 svg{width:30px;height:30px}.lg3 b{font-size:17px;letter-spacing:-.02em}
+.wnav nav{display:flex;gap:22px;margin-left:auto}
+.wnav nav button{background:none;border:0;padding:4px 0;color:var(--mut);font-weight:500;cursor:pointer;font-size:14px}.wnav nav button:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--ink2);background:var(--ink2);color:light-dark(#fff,#121112);cursor:pointer;white-space:nowrap}
+.pill.lav{background:var(--lav);border-color:#161312;color:#161312}.pill.ghost{background:transparent;color:var(--ink)}
+.pill.big{min-height:50px;padding:0 26px;font-size:15px}
+.hero4 .ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:60px;padding-bottom:72px}
+.kick{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut);font-weight:500}.kick svg{width:18px;height:18px}
+.hero4 h1{font-size:clamp(40px,5.4vw,64px);line-height:1;letter-spacing:-.05em;font-weight:700;margin:18px 0 20px;color:var(--ink2)}
+.hero4 h1 span{display:inline-block;background:var(--lav);color:#161312;padding:0 .14em;border-radius:.14em;line-height:1.05}
+.hero4 p.lead{font-size:18px;color:var(--mut);max-width:28em;margin-bottom:28px;line-height:1.6}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.under{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--mut)}.under b{color:var(--ink)}
+.opens{margin-top:22px;font-size:14px;color:var(--mut)}.opens button{background:none;border:0;border-bottom:1px solid var(--ln);padding:2px 0;margin:0 10px 0 0;color:var(--ink);font-weight:500;cursor:pointer}.opens button:hover{border-color:var(--pri);color:var(--pri)}
+.photo{position:relative;border-radius:28px;overflow:hidden;background:var(--warm);margin:0}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}.photo:hover img{transform:scale(1.03)}
+.photo .ill{position:absolute;inset:0;display:grid;place-items:center;color:light-dark(#4b3a52,#d9c8df)}.photo .ill svg{width:48%;height:auto;opacity:.85}
+.photo figcaption{position:absolute;left:16px;bottom:14px;font-size:13px;font-weight:500;background:light-dark(#fffffff0,#121112e6);padding:5px 11px;border-radius:999px}
+.hphoto{aspect-ratio:6/5}.hphoto img{object-position:72% 40%}
+.tag2{position:absolute;right:16px;top:16px;background:var(--pink);color:#161312;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+.wsec{padding:88px 0}.wsec.warm{background:var(--warm)}
+.h2{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.04em;font-weight:700;line-height:1.05;margin-bottom:14px;color:var(--ink2)}
+.sub{color:var(--mut);font-size:17px;max-width:34em;margin:0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.strip .photo{aspect-ratio:4/3}
+.steps5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln);margin-top:36px}
+.steps5 div{padding:24px 22px 0 0}.steps5 .no{font-size:13px;font-weight:600;margin-bottom:12px;color:var(--mut)}
+.steps5 h3{font-size:18px;letter-spacing:-.02em;margin-bottom:6px}.steps5 p{color:var(--mut);font-size:15px;margin:0}
+.cuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cut{border:1px solid var(--ln);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.len{height:8px;border-radius:4px;background:var(--warm);overflow:hidden;margin-top:4px}.len i{display:block;height:100%;background:var(--lav);border-right:2px solid #161312}.lt{font-size:12.5px;color:var(--mut);margin-top:-4px}.cut h3{font-size:18px;letter-spacing:-.02em}.cut p{color:var(--mut);font-size:14px;margin:0;flex:1}.cut b{font-size:22px;letter-spacing:-.03em}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.trk{border-top:1px solid var(--ln)}
+.trk div{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.trk i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ln);display:grid;place-items:center}
+.trk .dn i{background:var(--ink2);border-color:var(--ink2);color:light-dark(#fff,#121112)}.trk .dn i svg{width:13px;height:13px}
+.trk .cur{font-weight:600}.trk .cur i{border-color:var(--pri);box-shadow:0 0 0 4px var(--pribg)}
+.trk span.t{font-size:13px;color:var(--mut)}
+.est2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.lab2{font-size:13px;font-weight:600;margin:0 0 8px}
+.seg2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.seg2 button{border:1px solid var(--ln);background:transparent;border-radius:999px;padding:8px 14px;font-weight:500;cursor:pointer;font-size:14px;color:var(--ink)}
+.seg2 button.on{background:var(--ink2);border-color:var(--ink2);color:light-dark(#fff,#121112)}
+.est2 select{max-width:320px;margin-bottom:22px;border-radius:999px;padding:0 16px;min-height:44px;box-shadow:none}
+.total{border:1px solid var(--ln);border-radius:24px;padding:28px;background:var(--panel);position:sticky;top:150px}
+.total .big2{font-size:56px;font-weight:700;letter-spacing:-.05em;line-height:1;margin:6px 0 8px;color:var(--ink2)}
+.total .lines div{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-bottom:1px solid var(--ln)}
+.side2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}.side2 .photo{aspect-ratio:4/3}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln);margin-top:28px}.nums div{padding:18px 12px 0 0}.nums b{display:block;font-size:34px;letter-spacing:-.04em;color:var(--ink2)}.nums span{font-size:13.5px;color:var(--mut)}
+.ticks{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--ln)}.ticks li{padding:13px 0;border-bottom:1px solid var(--ln);display:flex;gap:12px;font-size:15.5px}.ticks svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--pri)}
+.revs3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+.score{font-size:88px;font-weight:700;letter-spacing:-.06em;line-height:.9;color:var(--ink2)}
+.rbars{margin-top:18px}.rbars div{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;gap:10px;align-items:center;font-size:13px;padding:3px 0}.rbars i{display:block;height:6px;border-radius:3px;background:var(--ink2)}
+.said{border-top:1px solid var(--ln)}.said div{padding:18px 0;border-bottom:1px solid var(--ln)}.said b{display:block;font-size:16px;margin-bottom:2px}.said span{color:var(--mut);font-size:15px}
+.look form{display:flex;gap:8px;max-width:520px}.look form input{flex:1;border-radius:999px;padding:0 18px;min-height:50px;box-shadow:none}
+.res{margin-top:16px;max-width:520px}.res .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.faq details{border-bottom:1px solid var(--ln);padding:20px 0}.faq summary{font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}.faq summary::after{content:"+";color:var(--mut);font-weight:400;font-size:22px;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{color:var(--mut);margin:10px 0 0;font-size:15.5px;max-width:40em}
+.visit3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:1px solid var(--ln);padding-top:26px}.visit3 h3{font-size:14px;color:var(--mut);font-weight:500;margin-bottom:8px}.visit3 p{font-size:16px;margin:0}
+.hours div{display:flex;justify-content:space-between;font-size:15px;padding:2px 0}.hours .today{font-weight:700}
+.end{padding:80px 0;background:#161312;color:#fff;text-align:center}.end .h2{color:#fff;margin-bottom:24px}.end .cta{justify-content:center}
+.wfoot{padding:24px 0 40px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.mbar{display:none}
+.page{max-width:1100px;margin:0 auto;padding:22px 20px 60px}.page>h1{margin-bottom:4px}.lede{color:var(--mut);max-width:60em;margin-bottom:18px}
+@media(max-width:940px){.hero4 .ws,.two2,.est2,.side2,.revs3{grid-template-columns:1fr;gap:36px}.steps5,.cuts{grid-template-columns:1fr 1fr}.visit3{grid-template-columns:1fr;gap:22px}.total{position:static}.hphoto{aspect-ratio:4/3}}
+@media(max-width:620px){.wnav nav{display:none}.wnav{top:0}.strip{grid-template-columns:1fr 1fr}.strip .photo:last-child{display:none}.steps5,.cuts{grid-template-columns:1fr}.wsec{padding:60px 0}.score{font-size:70px}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;gap:8px;padding:8px;background:var(--panel);border:1px solid var(--ln);border-radius:999px;box-shadow:0 8px 30px #0003}.mbar .pill{flex:1;justify-content:center}#v-site{padding-bottom:80px}}
 </style>
-<section class="view" id="v-site"><div class="page">
- <h1>Website add-ons</h1><p class="lede">Their current site (Wix) stays as it is. It ends at a phone number today. Numbered markers show what we add.</p>
- <div class="browser" id="s-mock">
-  <div class="bchrome"><i></i><i></i><i></i><span>thecaninehouseofstyle.com</span></div>
-  <div class="mnav"><span style="text-decoration:underline">Home</span><span>About</span><span>Services</span><span>Gallery</span><span>Contact</span><span><a class="lav" href="#book">Book online</a><span class="pin">1</span></span></div>
-  <div class="mbody"><div class="plaque"><div>The Canine<br>House<br><i>of Style</i></div></div><h2>Stress-Free Grooming</h2><p>Calm, patient, hand-finished grooming on Cheshire Bridge Road.</p>
-   <div class="mstrip"><span class="it"><span class="pin">2</span>Mon–Fri 8:00 am–4:30 pm · Prices from $15</span><span class="it">(404) 320-4222</span><span class="it"><span class="pin">3</span>4.4 on Google · 114 reviews</span><span class="it"><span class="pin">4</span>Pickup and drop-off available</span></div></div>
- </div>
- <div id="s-add" style="margin-top:22px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px"><h2>What we add</h2><span class="mut sm">Each item traces back to a review or a gap on the current site. Numbers match the markers above.</span></div><div class="mut sm" style="margin:0 0 8px;font-weight:600">On the website</div><div class="addg addg4"><div class="addc"><span class="pin">1</span><h3>Book online button</h3><p>On every page. Opens the booking page with live slots per groomer.</p><div class="ans"><span class="mut">Answers</span>Appointments written down for the wrong day</div></div><div class="addc"><span class="pin">2</span><h3>Hours and prices</h3><p>Missing from the site today. The same hours drive booking and reminders.</p><div class="ans"><span class="mut">Answers</span>Surprise flea-bath and shave-down charges</div></div><div class="addc"><span class="pin">3</span><h3>Google rating and review requests</h3><p>Shows the real rating and asks happy clients for a review after pickup.</p><div class="ans"><span class="mut">Answers</span>1 new review in 12 months, 0 replies</div></div><div class="addc"><span class="pin">4</span><h3>Pickup and drop-off</h3><p>Optional at booking, with driver texts and a run list in the admin.</p><div class="ans"><span class="mut">Answers</span>Owners who can't make the 4:30 pickup</div></div></div><div class="mut sm" style="margin:16px 0 8px;font-weight:600">Behind the button</div><div class="addg addg3"><div class="addc"><h3>Style photo at booking</h3><p>Reference photo and length, shown to the groomer on the schedule.</p><div class="ans"><span class="mut">Answers</span>Cuts that didn't match the request</div></div><div class="addc"><h3>Report card before pickup</h3><p>Coat, skin, nails and any nick, sent to the owner with photos.</p><div class="ans"><span class="mut">Answers</span>Injuries the owner wasn't told about</div></div><div class="addc"><h3>Texts and inbox</h3><p>Reminders, live status and two-way messages instead of phone calls.</p><div class="ans"><span class="mut">Answers</span>Phone not answered</div></div></div></div>
- <div class="g2" id="s-taxi">
-  <div class="panel"><div class="ph"><h3>Pickup and drop-off</h3><span class="badge pri">new service</span></div><div class="pb"><ol class="st"><li>Owner ticks "Pickup and drop-off" when booking and adds the address and any gate code.</li><li>"Driver on the way" text about 15 minutes before pickup.</li><li>Report card first, then a text when the dog leaves the salon for home.</li></ol><p class="mut sm" style="margin:8px 0 0">Suggested fee $20 round trip within 5 miles. The salon sets the price and area.</p></div></div>
-  <div class="panel"><div class="ph"><h3>How it connects</h3></div><div class="pb"><p>One Wix button pointing to <b>book.thecaninehouseofstyle.com</b>. Nothing else on the current site changes.</p><p class="mut sm" style="margin:0">The booking page, admin and client portal run on our side; the salon logs in from the front-desk tablet.</p></div></div>
- </div>
-</div></section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="pood" viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="20" r="9"/><path d="M24 28c-2 8 0 16 6 20"/><path d="M22 22c-8 0-14 4-15 9"/><path d="M36 46c10-6 34-6 48-2 8 3 10 12 6 18"/><path d="M40 48v30M52 52v26M80 52v26M90 48v30"/><path d="M90 42c6-6 8-14 6-20"/></g><g fill="currentColor"><circle cx="96" cy="20" r="5"/><circle cx="40" cy="80" r="4"/><circle cx="90" cy="80" r="4"/></g></symbol>
+ <symbol id="poodS" viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="22" r="7"/><path d="M24 28c-2 8 0 16 6 20"/><path d="M23 24c-8 0-13 4-14 8"/><path d="M36 46c10-4 34-4 48-1 6 2 8 10 5 15"/><path d="M40 48v30M52 50v28M80 50v28M90 48v30"/><path d="M89 44c4-4 6-10 5-16"/></g></symbol>
+ <symbol id="poodL" viewBox="0 0 120 90"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="20" r="10"/><path d="M22 28c-3 8 0 18 8 22"/><path d="M20 22c-9 0-15 5-15 10"/><path d="M34 44c12-10 38-10 52-4 10 4 12 14 6 22"/><path d="M38 50c-2 10-1 20 2 28M54 54v24M78 54v24M92 50c2 10 1 20-2 28"/><path d="M92 40c8-6 10-16 6-22"/></g><g fill="currentColor"><circle cx="99" cy="18" r="6"/></g></symbol>
+ <symbol id="ill2" viewBox="0 0 120 90"><use href="#pood"/></symbol>
+</defs></svg>
+<section class="view" id="v-site">
+ <div class="annc"><b>New:</b> book online, send a photo of the cut, and get a text when your dog is ready.<a href="#book">Book now</a></div>
+ <div class="wnav"><div class="ws"><span class="lg3"><svg aria-hidden="true"><use href="#logo"/></svg><b>The Canine House of Style</b></span>
+  <nav><button data-go="s-feat">How it works</button><button data-go="s-cuts">Poodle cuts</button><button data-go="s-est">Prices</button><button data-go="s-taxi">Pickup</button><button data-go="s-visit">Visit</button></nav>
+  <a class="pill" href="#book">Book online</a></div></div>
+
+ <div class="hero4" id="s-hero"><div class="ws">
+  <div>
+   <div class="kick"><svg><use href="#logo"/></svg>Cheshire Bridge Road · over 20 years</div>
+   <h1>Poodles are our <span>specialty</span>. Every dog gets the same care.</h1>
+   <p class="lead">Hand-scissored, hand-dried grooming by Barry and team. Book online, show us the look, and get a report card before you pick up.</p>
+   <div class="cta"><a class="pill big" href="#book">Book a groom</a><button class="pill big ghost" data-go="s-look">Is my dog ready?</button></div>
+   <div class="opens" id="opens"></div>
+   <div class="under"><span><b>4.4</b> from 114 Google reviews</span><span><b>96%</b> recommend on Facebook</span><span><b>Mon–Fri</b> 8–4:30</span></div>
+  </div>
+  <figure class="photo hphoto" data-img="hero"><span class="tag2">Freshly groomed</span><figcaption>Treat time after the table</figcaption></figure>
+ </div></div>
+
+ <div class="wsec warm" id="s-feat"><div class="ws">
+  <div class="head"><div><h2 class="h2">How a visit works.</h2><p class="sub">No surprises: the look, the price and the pickup time are agreed before your dog arrives.</p></div><a class="pill ghost" href="#book">Start booking</a></div>
+  <div class="strip"><figure class="photo" data-img="bath"><figcaption>Bath</figcaption></figure><figure class="photo" data-img="dry"><figcaption>Hand dry</figcaption></figure><figure class="photo" data-img="trim"><figcaption>Haircut</figcaption></figure></div>
+  <div class="steps5">
+   <div><div class="no">01</div><h3>Book and show the look</h3><p>Pick a time, a groomer and a length. Upload a photo of the cut you want.</p></div>
+   <div><div class="no">02</div><h3>Prep text</h3><p>48 hours before: flea check and brush-out tips, so there's no surprise shave-down.</p></div>
+   <div><div class="no">03</div><h3>Follow along</h3><p>Live updates from check-in to ready. No need to call the salon.</p></div>
+   <div><div class="no">04</div><h3>Report card</h3><p>Coat, skin, nails and any nick, in writing, before you arrive.</p></div>
+  </div>
+ </div></div>
+
+ <div class="wsec" id="s-cuts"><div class="ws">
+  <div class="head"><div><h2 class="h2">The poodle cuts.</h2><p class="sub">Standard Poodle prices from the salon's menu. Pick one when you book.</p></div></div>
+  <div class="cuts">
+   <div class="cut"><div class="len"><i style="width:22%"></i></div><span class="lt">¼–¾ inch</span><h3>Kennel clip</h3><p>Short all over, ¼ to ¾ inch. Easy to keep.</p><b>$110</b></div>
+   <div class="cut"><div class="len"><i style="width:14%"></i></div><span class="lt">¼ inch body</span><h3>Miami</h3><p>¼ inch body with scissored bracelets, topknot and tail.</p><b>$125</b></div>
+   <div class="cut"><div class="len"><i style="width:38%"></i></div><span class="lt">¼–½ inch body</span><h3>Lamb</h3><p>The favourite: fuller legs, ¼ to ½ inch body.</p><b>$140</b></div>
+   <div class="cut"><div class="len"><i style="width:72%"></i></div><span class="lt">1 inch and longer</span><h3>Long</h3><p>Any body cut 1 inch or longer.</p><b>$175</b></div>
+  </div>
+ </div></div>
+
+ <div class="wsec warm" id="s-queue"><div class="ws two2">
+  <div><h2 class="h2">Follow the groom, live.</h2><p class="sub">Full grooms take 4 to 6 hours. Instead of calling, watch each step and get a text when your dog is ready.</p><p class="mut sm" style="margin-top:18px" id="trkLbl"></p></div>
+  <div class="trk" id="trk"></div>
+ </div></div>
+
+ <div class="wsec" id="s-est"><div class="ws">
+  <div class="head"><div><h2 class="h2">Prices, before you book.</h2><p class="sub">From the salon's menu. Confirmed at drop-off.</p></div></div>
+  <div class="est2"><div>
+   <div class="lab2">Breed or coat</div><select id="eBreed" aria-label="Breed or coat"></select>
+   <div class="lab2">Service</div><div class="seg2" id="eSvc"></div>
+   <div id="eStyleW"><div class="lab2">Poodle cut</div><div class="seg2" id="eStyle"></div></div>
+   <div class="lab2">Extras</div><div class="seg2" id="eAdd"></div>
+  </div><div class="total"><span class="mut sm">Estimated price</span><div class="big2" id="ePrice"></div><div class="lines" id="eLines"></div><span class="sm mut" id="eTime" style="display:block;margin-top:10px"></span><div style="margin-top:18px"><a class="pill" id="eBook" href="#book">Book this groom</a></div></div></div>
+ </div></div>
+
+ <div class="wsec warm" id="s-taxi"><div class="ws two2" style="align-items:start">
+  <div><div class="kick">New service</div><h2 class="h2" style="margin-top:12px">We'll pick up and drop off.</h2><p class="sub">Can't make the 4:30 pickup? Tick one box when you book.</p></div>
+   <div><ul class="ticks" style="margin-top:0"><li><svg><use href="#i-check"/></svg>Collected from home about 30 minutes before your time</li><li><svg><use href="#i-check"/></svg>"Driver on the way" text, then home after the report card</li><li><svg><use href="#i-check"/></svg>Within 5 miles of Cheshire Bridge Rd · suggested $20 round trip</li></ul></div>
+ </div></div>
+
+ <div class="wsec" id="s-meet"><div class="ws side2">
+  <div><div class="kick">Your groomer</div><h2 class="h2" style="margin-top:12px">Barry has been doing this for over 20 years.</h2><p class="sub">Known for hand-scissored poodles and a calm table. Ask for Barry when you book; personal requests are $50 extra and include hand drying.</p>
+   <div class="nums"><div><b>17</b><span>reviews name Barry</span></div><div><b>93</b><span>five-star reviews</span></div><div><b>18</b><span>mention kind staff</span></div></div></div>
+  <figure class="photo" data-img="meet"><figcaption>Hand-scissored finish</figcaption></figure>
+ </div></div>
+
+ <div class="wsec warm" id="s-revs"><div class="ws revs3">
+  <div><div class="score">4.4</div><div class="mut" style="margin-top:8px">114 reviews on Google</div><div class="rbars" id="rbars"></div><a href="https://www.google.com/maps/place/?q=place_id:ChIJQaqnLXYG9YgRXf0NrUzI_p0" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px;font-weight:600">Read them on Google →</a></div>
+  <div><h2 class="h2">What owners keep saying.</h2><div class="said" style="margin-top:22px">
+   <div><b>Poodles finished beautifully</b><span>Owners of Standard Poodles praise the breed cuts and hand-finishing.</span></div>
+   <div><b>Barry and a kind team</b><span>Staff are often named as gentle and patient.</span></div>
+   <div><b>Calm for nervous dogs</b><span>Owners say anxious dogs come home relaxed.</span></div>
+   <div><b>Loyal for years</b><span>Many clients have come back for five to ten years.</span></div>
+  </div><p class="mut sm" style="margin-top:12px">Summarised from Google reviews.</p></div>
+ </div></div>
+
+ <div class="wsec" id="s-look"><div class="ws two2 look" style="align-items:start">
+  <div><h2 class="h2">Is my dog ready?</h2><p class="sub">Enter your phone number or your dog's name. Try "Juniper".</p></div>
+  <div><form id="lookF"><input id="lookQ" placeholder="Phone number or dog's name" aria-label="Phone number or dog's name"><button class="pill big">Check</button></form><div class="res" id="lookR"></div></div>
+ </div></div>
+
+ <div class="wsec warm" id="s-faq"><div class="ws two2" style="align-items:start">
+  <div><h2 class="h2">House rules, kindly.</h2><p class="sub">Repeated in your reminder texts so nothing comes as a surprise.</p></div>
+  <div class="faq">
+   <details open><summary>Does my dog need flea and tick prevention?</summary><p>Yes. If pests are found, a flea bath is added: $10 for small dogs, $15 for large.</p></details>
+   <details><summary>My poodle or doodle is matted. What happens?</summary><p>Curly coats should arrive brushed out. Matted coats are shaved short and evenly at the normal price, never cut out in chunks. You choose at booking.</p></details>
+   <details><summary>How long does a groom take?</summary><p>Full grooms take 4 to 6 hours. You'll get live updates and a text when your dog is ready.</p></details>
+   <details><summary>When do I pick up?</summary><p>By 4:30 pm. Or choose pickup and drop-off when you book.</p></details>
+   <details><summary>Can I request Barry?</summary><p>Yes, when you book. Personal requests are $50 extra and include hand drying.</p></details>
+  </div>
+ </div></div>
+
+ <div class="wsec" id="s-visit"><div class="ws">
+  <h2 class="h2" style="margin-bottom:30px">Visit us.</h2>
+  <div class="visit3"><div><h3>Address</h3><p>2206 Cheshire Bridge Rd NE<br>Atlanta, GA 30324</p><a href="https://www.google.com/maps/search/?api=1&query=2206+Cheshire+Bridge+Rd+NE+Atlanta+GA+30324" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-weight:600">Get directions →</a></div>
+   <div><h3>Hours</h3><div class="hours" id="hours"></div></div>
+   <div><h3>Contact</h3><p>(404) 320-4222</p><p class="mut" style="font-size:14px;margin-top:6px">Or text the salon from your account.</p></div></div>
+ </div></div>
+
+ <div class="end"><div class="ws"><h2 class="h2">Ready for a fresh cut?</h2><div class="cta"><a class="pill big lav" href="#book">Book a groom</a></div></div></div>
+ <div class="ws"><div class="wfoot"><span>© The Canine House of Style · Cheshire Bridge, Atlanta</span><span>Photos: Freepik · Website and booking by TechieButler</span></div></div>
+ <div class="mbar"><a class="pill ghost" href="#portal">My dog</a><a class="pill" href="#book">Book a groom</a></div>
+</section>
 
 <!-- BOOKING -->
 <style>
@@ -410,7 +558,43 @@ $('#v-admin').addEventListener('click',e=>{const t=e.target.closest('button');if
  else if(t.id==='remAllPay'){due().forEach(a=>{a.pay.sent=(a.pay.sent||0)+1;log(a.cid,'Payment',`Reminder: ${money(a.price)} is due. Pay here: pay.chs.demo/${a.id}`)});toast('Pay links sent');admin()}});
 
 /* ============ SITE ============ */
-function site(){}
+const IMG={hero:'img/hero.jpg',bath:'img/bath.jpg',dry:'img/dry.jpg',trim:'img/haircut.jpg',meet:'img/scissors.jpg'};/* filled when photos arrive */
+const est={breed:0,svc:2,style:2,add:[],barry:false,taxi:false};let siteBound=false;
+function site(){
+ document.querySelectorAll('#v-site .photo').forEach(f=>{if(f.querySelector('img,.ill'))return;const src=IMG[f.dataset.img];f.insertAdjacentHTML('afterbegin',src?`<img src="${src}" alt="${esc(f.querySelector('figcaption')?.textContent||'Dog grooming')}">`:'<div class="ill"><svg viewBox="0 0 120 90"><use href="#pood"/></svg></div>')});
+ const op=[];for(const d of nextBiz(addDays(TODAY,1),10)){const k=dkey(d),sl=slotsFor(k,'any'),t=SLOTS.find(x=>sl[x]);if(t)op.push([k,t]);if(op.length===3)break}
+ $('#opens').innerHTML='Next openings: '+op.map(([k,t])=>`<button data-slot="${k}|${t}">${fmtD(fromKey(k)).split(',')[0]} ${fmtD(fromKey(k)).split(', ')[1]} · ${t}</button>`).join('');
+ const a=jA,p=petOf(a);
+ $('#trkLbl').textContent=`Example: ${p.name}, ${STYLES[a.style].n} cut with ${gName(a.groomer)} today.`;
+ $('#trk').innerHTML=STAT.slice(1,6).map((s,i)=>{const n=i+1,cls=a.status>n||(a.status>=5&&n<=5)?'dn':a.status===n?'cur':'';const tm=n===5?'ready ~'+m2t(t2m(a.time)+dur(BREEDS[a.breed],a.svc)):'';return `<div class="${cls}"><i>${cls==='dn'?'<svg><use href="#i-check"/></svg>':''}</i><span>${s}</span><span class="t">${cls==='dn'?'done':cls==='cur'?'now':tm}</span></div>`}).join('');
+ const mx=Math.max(...GSTARS);$('#rbars').innerHTML=[5,4,3,2,1].map(s=>`<div><span>${s}★</span><i style="width:${Math.max(2,GSTARS[s-1]/mx*100)}%"></i><span class="mut">${GSTARS[s-1]}</span></div>`).join('');
+ const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],td=new Date().getDay();
+ $('#hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===td?'today':''}"><span>${dn[i]}</span><span>${i>=1&&i<=5?'8:00 – 4:30':'Closed'}</span></div>`).join('');
+ const sel=$('#eBreed');if(!sel.options.length){sel.innerHTML=BREEDS.map((b,i)=>`<option value="${i}">${esc(b.n)}</option>`).join('');sel.onchange=()=>{est.breed=+sel.value;if(BREEDS[est.breed].sh)est.svc=0;estR()}}
+ estR();
+ if(siteBound)return;siteBound=true;
+ $('#v-site').addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if(d.go){e.preventDefault();document.getElementById(d.go).scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(d.slot){const [k,tm]=d.slot.split('|');Object.assign(bk,{step:1,date:k,time:tm,done:null});location.hash='book';toast('Time held: '+fmtD(fromKey(k))+', '+tm)}
+  else if(d.ev){est.svc=+d.ev;estR()}else if(d.est){est.style=+d.est;estR()}
+  else if(d.ea){if(d.ea==='barry')est.barry=!est.barry;else if(d.ea==='taxi')est.taxi=!est.taxi;else est.add=est.add.includes(d.ea)?est.add.filter(x=>x!==d.ea):[...est.add,d.ea];estR()}
+  else if(t.id==='eBook'){Object.assign(bk,{step:1,breed:est.breed,svc:est.svc,style:est.style,addons:[...est.add],groomer:est.barry?'barry':'any',taxi:est.taxi,done:null})}});
+ $('#lookF').onsubmit=e=>{e.preventDefault();const v=$('#lookQ').value.trim().toLowerCase(),dg=v.replace(/\D/g,'');if(!v){$('#lookR').innerHTML='';return}
+  const c=clients.find(c=>(dg.length>=4&&c.phone.replace(/\D/g,'').includes(dg))||c.pets.some(p=>p.name.toLowerCase()===v));
+  if(!c){$('#lookR').innerHTML='<p class="mut sm">No match. Check the spelling, or text the salon.</p>';return}
+  const a=appts.find(x=>x.cid===c.id&&x.date===TK&&x.status<6),nx=appts.filter(x=>x.cid===c.id&&x.date>TK).sort((x,y)=>x.date>y.date?1:-1)[0];
+  $('#lookR').innerHTML=a?`<div><div class="r"><span class="mut">Dog</span><b>${esc(petOf(a).name)}</b></div><div class="r"><span class="mut">Status</span>${B(STAT[a.status],STC[a.status])}</div><div class="r"><span class="mut">Groomer</span><span>${gName(a.groomer)}</span></div><div class="r"><span class="mut">Ready around</span><b>${a.status>=5?'Ready now':m2t(t2m(a.time)+dur(BREEDS[a.breed],a.svc))}</b></div></div><a class="pill ghost" href="#portal" style="margin-top:12px">Open my account</a>`:`<p class="sm">${esc(c.pets[0].name)} isn't at the salon today.${nx?' Next visit: <b>'+fmtD(fromKey(nx.date))+', '+nx.time+'</b>.':''}</p><a class="pill" href="#book">Book a groom</a>`}}
+function estR(){const b=BREEDS[est.breed];if(b.sh&&est.svc>0)est.svc=0;
+ const a={breed:est.breed,svc:est.svc,style:est.style,addons:est.add,groomer:est.barry?'barry':'any',taxi:est.taxi},p=priceOf(a);
+ $('#eSvc').innerHTML=SVC.map((x,i)=>`<button type="button" class="${est.svc===i?'on':''}" data-ev="${i}" ${b.sh&&i>0?'disabled style="opacity:.4"':''}>${x}</button>`).join('');
+ $('#eStyleW').style.display=b.poodle&&est.svc===2?'':'none';
+ $('#eStyle').innerHTML=STYLES.map((x,i)=>`<button type="button" class="${est.style===i?'on':''}" data-est="${i}">${x.n}</button>`).join('');
+ $('#eAdd').innerHTML=ADDONS.map(x=>`<button type="button" class="${est.add.includes(x.id)?'on':''}" data-ea="${x.id}">${x.n}</button>`).join('')+`<button type="button" class="${est.barry?'on':''}" data-ea="barry">Request Barry</button><button type="button" class="${est.taxi?'on':''}" data-ea="taxi">Pickup and drop-off</button>`;
+ const base=est.svc===2&&b.poodle?STYLES[est.style].p:b.p[est.svc];
+ $('#ePrice').textContent=money(p);
+ $('#eLines').innerHTML=`<div><span class="mut">${est.svc===2&&b.poodle?STYLES[est.style].n+' cut':SVC[est.svc]}</span><span>${money(base)}</span></div>`+est.add.map(id=>{const x=ADDONS.find(y=>y.id===id);return `<div><span class="mut">${x.n}</span><span>+${money(x.p(b))}</span></div>`}).join('')+(est.barry?'<div><span class="mut">Barry</span><span>+$50</span></div>':'')+(est.taxi?`<div><span class="mut">Pickup and drop-off</span><span>+${money(TAXI)}</span></div>`:'');
+ $('#eTime').textContent=p==null?'Quoted at drop-off for this breed.':`About ${Math.round(dur(b,est.svc)/60)} hours at the salon.`}
+
 function prices(){const s=$('#pfBreed');if(!s.options.length){s.innerHTML=BREEDS.map((b,i)=>`<option value="${i}">${esc(b.n)}</option>`).join('');s.onchange=pf}pf()}
 function pf(){const b=BREEDS[+$('#pfBreed').value];
  $('#pfRows').innerHTML=SVC.map((n,i)=>b.sh&&i>0?'':`<tr><td>${n}</td><td class="mut sm">${Math.round(dur(b,i)/60)}+ hours</td><td class="n"><b>${b.poodle&&i===2?'from $110':money(b.p[i])}</b></td></tr>`).join('')+(b.poodle?STYLES.map(s=>`<tr><td>${s.n} cut</td><td class="mut sm">${s.d}</td><td class="n"><b>${money(s.p)}</b></td></tr>`).join(''):'')+`<tr><td>Pickup and drop-off</td><td class="mut sm">round trip, within 5 miles</td><td class="n"><b>${money(TAXI)}</b></td></tr>`;
@@ -510,8 +694,10 @@ const T=[
  {v:'admin',pre:()=>{sub='customers';admin()},sel:'#cTable',k:'Salon admin',h:'Customers and style notes',why:'Regulars expect the same cut every time.',b:'Every owner and dog with notes, last and next visit, card on file and balance.'},
  {v:'admin',pre:()=>{sub='payments';payF='due';admin()},sel:'#pTable',k:'Salon admin',h:'Payments due',why:'Payment is taken at the counter only; unpaid visits get chased by hand.',b:'Due, overdue, paid and all payments. Remind sends a pay link; Mark paid sends a receipt.'},
  {v:'admin',pre:()=>{sub='reviews';admin()},sel:'#rvList',k:'Salon admin',h:'Reviews',why:'1 review in 12 months, 0 owner replies.',b:'Draft replies to complaints and request reviews after clean report cards.'},
- {v:'site',sel:'#s-mock',k:'Website add-ons',h:'Their site stays',why:'The Wix site ends at a phone number: no booking, hours or prices.',b:'Numbered markers show what gets added: a Book online button, hours and prices, the Google rating and pickup.'},
- {v:'site',sel:'#s-add',k:'Website add-ons',h:'Each addition, traced to a review',why:'Every complaint is a surprise or a missed message.',b:'The table lists what each add-on does and which review it answers.'},
+ {v:'site',sel:'#s-hero',k:'Website',h:'A site built around poodles and Barry',why:'The current Wix site ends at a phone number: no booking, hours or prices.',b:'Book online in the nav and the hero, next openings as one-tap links, and the real Google and Facebook ratings.'},
+ {v:'site',sel:'#s-cuts',k:'Website',h:'The poodle cuts, with prices',why:'Prices only exist on an old third-party menu.',b:'Kennel, Miami, Lamb and Long, with the salon menu prices. Owners pick one when they book.'},
+ {v:'site',sel:'#s-est',k:'Website',h:'Price estimator',why:'Flea baths and shave-downs feel like surprise charges.',b:'Breed, service, cut, extras, Barry and pickup, totalled before booking.'},
+ {v:'site',sel:'#s-taxi',k:'Website',h:'Pickup and drop-off',why:'Grooms take 4–6 hours and pickup closes at 4:30.',b:'A new paid service, ticked when booking.'},
  {v:'book',pre:()=>{Object.assign(bk,{step:3,pet:'Biscuit',breed:1,done:null,time:null,date:null,taxi:false});book()},sel:'#bkMain',k:'Booking page',h:'Live slots and pickup option',why:'Two reviews describe appointments written down for the wrong day.',b:'Real availability per groomer, instant confirmation, a waitlist for full days, and pickup and drop-off.'},
  {v:'book',pre:()=>{bk.step=4;book()},sel:'#bkMain',k:'Booking page',h:'Style photo and prep',why:'Cuts that did not match the request.',b:'Reference photo, length, notes, flea check and coat answer, before the dog arrives.'},
  {v:'portal',sel:'#ptLive',k:'Client portal',h:'Status without phone calls',why:'Owners wait 4–6 hours and cannot get through.',b:'Same status the staff update in the admin. "Demo: groomer finishes" shows the report card step.'},
@@ -528,7 +714,7 @@ addEventListener('scroll',place,{passive:true});addEventListener('resize',place)
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal').style.display='none';if(tour.on)end()}if(!tour.on)return;if(e.key==='ArrowRight'&&tour.i<T.length-1){tour.i++;step()}if(e.key==='ArrowLeft'&&tour.i>0){tour.i--;step()}});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!tour.on)e.target.style.display='none'});
 $('#tourBtn').onclick=()=>{tour.i=0;step()};
-go(location.hash.slice(1)||'admin');
+go(location.hash.slice(1)||'site');
 
 }
 </script>
